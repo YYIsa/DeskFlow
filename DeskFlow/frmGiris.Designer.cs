@@ -23,6 +23,7 @@ namespace DeskFlow
             this.lblOzellik1 = new System.Windows.Forms.Label();
             this.lblSlogan = new System.Windows.Forms.Label();
             this.lblLogo = new System.Windows.Forms.Label();
+            this.picLogo = new System.Windows.Forms.PictureBox();
             this.lblHosgeldin = new System.Windows.Forms.Label();
             this.lblAltBaslik = new System.Windows.Forms.Label();
             this.lblEposta = new System.Windows.Forms.Label();
@@ -37,6 +38,7 @@ namespace DeskFlow
             this.txtKod = new System.Windows.Forms.TextBox();
             this.btnYenile = new System.Windows.Forms.Button();
             this.pnlMarka.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlMarka
@@ -47,6 +49,7 @@ namespace DeskFlow
             this.pnlMarka.Controls.Add(this.lblOzellik1);
             this.pnlMarka.Controls.Add(this.lblSlogan);
             this.pnlMarka.Controls.Add(this.lblLogo);
+            this.pnlMarka.Controls.Add(this.picLogo);
             this.pnlMarka.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlMarka.Location = new System.Drawing.Point(0, 0);
             this.pnlMarka.Name = "pnlMarka";
@@ -107,6 +110,17 @@ namespace DeskFlow
             this.lblLogo.Size = new System.Drawing.Size(193, 51);
             this.lblLogo.TabIndex = 0;
             this.lblLogo.Text = "DeskFlow";
+            // 
+            // picLogo
+            // 
+            this.picLogo.BackColor = System.Drawing.Color.Transparent;
+            this.picLogo.Image = global::DeskFlow.Properties.Resources.logo;
+            this.picLogo.Location = new System.Drawing.Point(42, 24);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(72, 80);
+            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLogo.TabIndex = 5;
+            this.picLogo.TabStop = false;
             // 
             // lblHosgeldin
             // 
@@ -276,6 +290,7 @@ namespace DeskFlow
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "DeskFlow - Giriş";
             this.Load += new System.EventHandler(this.frmGiris_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.pnlMarka.ResumeLayout(false);
             this.pnlMarka.PerformLayout();
             this.ResumeLayout(false);
@@ -287,6 +302,7 @@ namespace DeskFlow
 
         private System.Windows.Forms.Panel pnlMarka;
         private System.Windows.Forms.Label lblLogo;
+        private System.Windows.Forms.PictureBox picLogo;
         private System.Windows.Forms.Label lblSlogan;
         private System.Windows.Forms.Label lblOzellik1;
         private System.Windows.Forms.Label lblOzellik2;
