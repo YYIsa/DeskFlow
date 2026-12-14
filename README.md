@@ -4,6 +4,8 @@ Ortak çalışma alanları (coworking) için masa ve oda rezervasyonu, üyelik, 
 
 Doğuş Üniversitesi MYO – Bilgisayar Programcılığı, **Görsel Programlama (BLP-201)** dersi projesi.
 
+🌐 **Tanıtım sitesi:** http://deskflow.free.nf
+
 ## Özellikler
 
 - **Giriş ekranı:** E-posta, şifre ve doğrulama kodu ile giriş.
