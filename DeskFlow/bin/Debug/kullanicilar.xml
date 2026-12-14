@@ -1,0 +1,27 @@
+<?xml version="1.0" standalone="yes"?>
+<DocumentElement>
+  <Kullanicilar>
+    <AdSoyad>Yusuf Dogan</AdSoyad>
+    <Eposta>admin@deskflow.com</Eposta>
+    <Sifre>admin</Sifre>
+    <Rol>Ofis Yöneticisi</Rol>
+  </Kullanicilar>
+  <Kullanicilar>
+    <AdSoyad>Mehmet Kaya</AdSoyad>
+    <Eposta>uye@deskflow.com</Eposta>
+    <Sifre>1234</Sifre>
+    <Rol>Standart Üye</Rol>
+  </Kullanicilar>
+  <Kullanicilar>
+    <AdSoyad>Ahmet Arif</AdSoyad>
+    <Eposta>ahmtarif@deskflow.com</Eposta>
+    <Sifre>1111</Sifre>
+    <Rol>Pro Üye</Rol>
+  </Kullanicilar>
+  <Kullanicilar>
+    <AdSoyad>Cahit Sitki Taranci</AdSoyad>
+    <Eposta>chtsitkitrnccanimbenim@deskflow.com</Eposta>
+    <Sifre>2222</Sifre>
+    <Rol>Kurumsal Üye</Rol>
+  </Kullanicilar>
+</DocumentElement>

@@ -1,0 +1,25 @@
+<?xml version="1.0" standalone="yes"?>
+<DocumentElement>
+  <Bildirimler>
+    <No>1</No>
+    <Tarih>12.12.2026 10:15</Tarih>
+    <Gonderen>uye@deskflow.com</Gonderen>
+    <Konum>Toplantı Odası - Mavi</Konum>
+    <Tur>Klima / Isıtma</Tur>
+    <Oncelik>Orta</Oncelik>
+    <Aciklama>Klima çalışmıyor, oda çok sıcak. Toplantı sırasında kapıyı açık tutmak zorunda kaldık.</Aciklama>
+    <Durum>Açık</Durum>
+    <Ozet>#1 [Orta] Toplantı Odası - Mavi - Klima / Isıtma | Açık</Ozet>
+  </Bildirimler>
+  <Bildirimler>
+    <No>2</No>
+    <Tarih>13.12.2026 14:40</Tarih>
+    <Gonderen>zeynep@deskflow.com</Gonderen>
+    <Konum>Sessiz Bölge - Masa 12</Konum>
+    <Tur>Mobilya</Tur>
+    <Oncelik>Düşük</Oncelik>
+    <Aciklama>Sandalyenin yükseklik ayarı bozuk, sürekli aşağı iniyor.</Aciklama>
+    <Durum>Çözüldü</Durum>
+    <Ozet>#2 [Düşük] Sessiz Bölge - Masa 12 - Mobilya | Çözüldü</Ozet>
+  </Bildirimler>
+</DocumentElement>

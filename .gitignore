@@ -1,0 +1,14 @@
+# Visual Studio ayarları
+.vs/
+*.user
+*.suo
+
+# derleme çıktıları
+[Oo]bj/
+**/[Bb]in/*
+
+# programın kullandığı veri dosyaları bin\Debug içinde, onlar kalsın
+!**/[Bb]in/Debug/
+**/[Bb]in/Debug/*
+!**/[Bb]in/Debug/kullanicilar.xml
+!**/[Bb]in/Debug/bildirimler.xml
