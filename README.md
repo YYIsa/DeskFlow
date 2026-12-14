@@ -1,4 +1,4 @@
-# FlowDesk (DeskFlow) – Akıllı Ofis Yönetim Sistemi
+# DeskFlow – Akıllı Ofis Yönetim Sistemi
 
 Ortak çalışma alanları (coworking) için masa ve oda rezervasyonu, üyelik, akıllı oda sensörü ve arıza bildirimi yönetimini tek panelde toplayan bir **C# Windows Forms** masaüstü uygulaması.
 
