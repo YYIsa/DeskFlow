@@ -17,14 +17,12 @@ namespace DeskFlow
 
         private void frmGiris_Load(object sender, EventArgs e)
         {
-            cmb_Eposta.DataSource = Veri.Kullanicilar;
             FormuTemizle();
         }
 
         private void FormuTemizle()
         {
-            cmb_Eposta.SelectedIndex = -1;
-            cmb_Eposta.Text = "";
+            txtb_Eposta.Clear();
             txtb_Sifre.Clear();
             lbl_Hata.Visible = false;
             hataSayisi = 0;
@@ -62,17 +60,9 @@ namespace DeskFlow
             }
         }
 
-        private void cmb_Eposta_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cmb_Eposta.SelectedIndex != -1)
-            {
-                txtb_Sifre.Text = Veri.Kullanicilar.Rows[cmb_Eposta.SelectedIndex]["Sifre"].ToString();
-            }
-        }
-
         private void btn_Giris_Click(object sender, EventArgs e)
         {
-            string eposta = cmb_Eposta.Text;
+            string eposta = txtb_Eposta.Text.Trim();
             string sifre = txtb_Sifre.Text;
 
             if (eposta == "" || sifre == "")

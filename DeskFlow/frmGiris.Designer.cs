@@ -27,7 +27,7 @@ namespace DeskFlow
             this.lbl_Hosgeldin = new System.Windows.Forms.Label();
             this.lbl_AltBaslik = new System.Windows.Forms.Label();
             this.lbl_Eposta = new System.Windows.Forms.Label();
-            this.cmb_Eposta = new System.Windows.Forms.ComboBox();
+            this.txtb_Eposta = new System.Windows.Forms.TextBox();
             this.lbl_Sifre = new System.Windows.Forms.Label();
             this.txtb_Sifre = new System.Windows.Forms.TextBox();
             this.chk_SifreGoster = new System.Windows.Forms.CheckBox();
@@ -120,14 +120,12 @@ namespace DeskFlow
             this.lbl_Eposta.Size = new System.Drawing.Size(47, 15);
             this.lbl_Eposta.TabIndex = 3;
             this.lbl_Eposta.Text = "E-posta";
-            this.cmb_Eposta.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.cmb_Eposta.FormattingEnabled = true;
-            this.cmb_Eposta.Location = new System.Drawing.Point(372, 138);
-            this.cmb_Eposta.DisplayMember = "Eposta";
-            this.cmb_Eposta.Name = "cmb_Eposta";
-            this.cmb_Eposta.Size = new System.Drawing.Size(340, 28);
-            this.cmb_Eposta.TabIndex = 4;
-            this.cmb_Eposta.SelectedIndexChanged += new System.EventHandler(this.cmb_Eposta_SelectedIndexChanged);
+            this.txtb_Eposta.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtb_Eposta.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtb_Eposta.Location = new System.Drawing.Point(372, 138);
+            this.txtb_Eposta.Name = "txtb_Eposta";
+            this.txtb_Eposta.Size = new System.Drawing.Size(340, 27);
+            this.txtb_Eposta.TabIndex = 4;
             this.lbl_Sifre.AutoSize = true;
             this.lbl_Sifre.Location = new System.Drawing.Point(372, 180);
             this.lbl_Sifre.Name = "lbl_Sifre";
@@ -220,7 +218,7 @@ namespace DeskFlow
             this.Controls.Add(this.chk_SifreGoster);
             this.Controls.Add(this.txtb_Sifre);
             this.Controls.Add(this.lbl_Sifre);
-            this.Controls.Add(this.cmb_Eposta);
+            this.Controls.Add(this.txtb_Eposta);
             this.Controls.Add(this.lbl_Eposta);
             this.Controls.Add(this.lbl_AltBaslik);
             this.Controls.Add(this.lbl_Hosgeldin);
@@ -251,7 +249,7 @@ namespace DeskFlow
         private System.Windows.Forms.Label lbl_Hosgeldin;
         private System.Windows.Forms.Label lbl_AltBaslik;
         private System.Windows.Forms.Label lbl_Eposta;
-        private System.Windows.Forms.ComboBox cmb_Eposta;
+        private System.Windows.Forms.TextBox txtb_Eposta;
         private System.Windows.Forms.Label lbl_Sifre;
         private System.Windows.Forms.TextBox txtb_Sifre;
         private System.Windows.Forms.CheckBox chk_SifreGoster;
