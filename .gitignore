@@ -7,8 +7,5 @@
 [Oo]bj/
 **/[Bb]in/*
 
-# programın kullandığı veri dosyaları bin\Debug içinde, onlar kalsın
-!**/[Bb]in/Debug/
-**/[Bb]in/Debug/*
-!**/[Bb]in/Debug/kullanicilar.xml
-!**/[Bb]in/Debug/bildirimler.xml
+# NuGet paketleri (Visual Studio açılınca kendisi indirir)
+packages/

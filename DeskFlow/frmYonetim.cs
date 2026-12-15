@@ -1,9 +1,10 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace DeskFlow
 {
@@ -19,95 +20,75 @@ namespace DeskFlow
 
         private void frmYonetim_Load(object sender, EventArgs e)
         {
-            ButonRenkleri.Boya(this);
-            TabloAyari.Uygula(dgvKullanicilar);
-            TabloAyari.Uygula(dgvBildirimler);
-            cboRol.Items.AddRange(Veri.Roller);
+            cmb_Rol.Items.AddRange(Veri.Roller);
 
-            txtArama.TextChanged += txtArama_TextChanged;
-            btnRapor.Click += btnRapor_Click;
-
-            // arama sadece bu tabloyu süzsün diye ayrı bir görünüm
             kullaniciGorunum = new DataView(Veri.Kullanicilar);
-            dgvKullanicilar.DataSource = kullaniciGorunum;
-            dgvKullanicilar.Columns["AdSoyad"].HeaderText = "Ad Soyad";
-            dgvKullanicilar.Columns["Eposta"].HeaderText = "E-posta";
-            dgvKullanicilar.Columns["Sifre"].HeaderText = "Şifre";
-            dgvKullanicilar.Columns["Sifre"].Visible = false;
+            dgv_Kullanicilar.DataSource = kullaniciGorunum;
             SayilariGuncelle();
 
             bildirimGorunum = new DataView(Veri.Bildirimler);
-            dgvBildirimler.DataSource = bildirimGorunum;
-            dgvBildirimler.Columns["Ozet"].Visible = false;
-            dgvBildirimler.Columns["Aciklama"].Visible = false;
-            dgvBildirimler.Columns["Gonderen"].Visible = false;
-            dgvBildirimler.Columns["Tarih"].Visible = false;
-            dgvBildirimler.Columns["Tur"].HeaderText = "Tür";
-            dgvBildirimler.Columns["Oncelik"].HeaderText = "Öncelik";
+            dgv_Bildirimler.DataSource = bildirimGorunum;
 
-            cboDurumFiltre.Items.AddRange(new object[] { "Tümü", "Açık", "Çözüldü" });
-            cboDurumFiltre.SelectedIndex = 0;
+            cmb_DurumFiltre.SelectedIndex = 0;
 
-            SekmeGoster(true);
+            btn_SekmeKullanicilar_Click(null, null);
         }
 
-        private void SekmeGoster(bool kullanicilar)
+        private void btn_SekmeKullanicilar_Click(object sender, EventArgs e)
         {
-            pnlListe.Visible = kullanicilar;
-            pnlForm.Visible = kullanicilar;
-            pnlBildirimListe.Visible = !kullanicilar;
-            pnlBildirimDetay.Visible = !kullanicilar;
+            pnl_Liste.Visible = true;
+            pnl_Form.Visible = true;
+            pnl_BildirimListe.Visible = false;
+            pnl_BildirimDetay.Visible = false;
 
-            btnSekmeKullanicilar.Enabled = !kullanicilar;
-            btnSekmeBildirimler.Enabled = kullanicilar;
-            if (kullanicilar)
-            {
-                btnSekmeKullanicilar.BackColor = Color.White;
-            }
-            else
-            {
-                btnSekmeBildirimler.BackColor = Color.White;
-            }
+            btn_SekmeKullanicilar.Enabled = false;
+            btn_SekmeKullanicilar.BackColor = Color.White;
+            btn_SekmeBildirimler.Enabled = true;
+            btn_SekmeBildirimler.BackColor = Color.SteelBlue;
         }
 
-        private void btnSekmeKullanicilar_Click(object sender, EventArgs e)
+        private void btn_SekmeBildirimler_Click(object sender, EventArgs e)
         {
-            SekmeGoster(true);
-        }
+            pnl_Liste.Visible = false;
+            pnl_Form.Visible = false;
+            pnl_BildirimListe.Visible = true;
+            pnl_BildirimDetay.Visible = true;
 
-        private void btnSekmeBildirimler_Click(object sender, EventArgs e)
-        {
-            SekmeGoster(false);
+            btn_SekmeBildirimler.Enabled = false;
+            btn_SekmeBildirimler.BackColor = Color.White;
+            btn_SekmeKullanicilar.Enabled = true;
+            btn_SekmeKullanicilar.BackColor = Color.SteelBlue;
+
             BildirimSayisiniYaz();
         }
 
         private void BildirimSayisiniYaz()
         {
-            lblBildirimSayisi.Text = "Açık bildirim: " + Veri.AcikBildirimSayisi() + "  |  Toplam: " + Veri.Bildirimler.Rows.Count;
+            lbl_BildirimSayisi.Text = "Açık bildirim: " + Veri.AcikBildirimSayisi() + "  |  Toplam: " + Veri.Bildirimler.Rows.Count;
         }
 
-        private void cboDurumFiltre_SelectedIndexChanged(object sender, EventArgs e)
+        private void cmb_DurumFiltre_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cboDurumFiltre.SelectedIndex == 0)
+            if (cmb_DurumFiltre.SelectedIndex == 0)
             {
                 bildirimGorunum.RowFilter = "";
             }
             else
             {
-                bildirimGorunum.RowFilter = "Durum = '" + cboDurumFiltre.Text + "'";
+                bildirimGorunum.RowFilter = "Durum = '" + cmb_DurumFiltre.Text + "'";
             }
         }
 
-        private void dgvBildirimler_SelectionChanged(object sender, EventArgs e)
+        private void dgv_Bildirimler_SelectionChanged(object sender, EventArgs e)
         {
-            if (dgvBildirimler.SelectedRows.Count == 0)
+            if (dgv_Bildirimler.SelectedRows.Count == 0)
             {
-                txtBildirimDetay.Text = "Listeden bir bildirim seçin.";
-                btnCozuldu.Enabled = false;
+                txtb_BildirimDetay.Text = "Listeden bir bildirim seçin.";
+                btn_Cozuldu.Enabled = false;
                 return;
             }
 
-            DataGridViewRow b = dgvBildirimler.SelectedRows[0];
+            DataGridViewRow b = dgv_Bildirimler.SelectedRows[0];
             string ad = b.Cells["Gonderen"].Value.ToString();
             DataRow gonderen = Veri.Kullanicilar.Rows.Find(ad);
             if (gonderen != null)
@@ -115,7 +96,7 @@ namespace DeskFlow
                 ad = gonderen["AdSoyad"] + " (" + ad + ")";
             }
 
-            txtBildirimDetay.Text = "Bildirim no: " + b.Cells["No"].Value + "\r\n"
+            txtb_BildirimDetay.Text = "Bildirim no: " + b.Cells["No"].Value + "\r\n"
                                   + "Gönderen: " + ad + "\r\n"
                                   + "Tarih: " + b.Cells["Tarih"].Value + "\r\n"
                                   + "Konum: " + b.Cells["Konum"].Value + "\r\n"
@@ -124,31 +105,56 @@ namespace DeskFlow
                                   + "Durum: " + b.Cells["Durum"].Value + "\r\n\r\n"
                                   + "Açıklama:\r\n" + b.Cells["Aciklama"].Value;
 
-            btnCozuldu.Enabled = b.Cells["Durum"].Value.ToString() == "Açık";
+            if (b.Cells["Durum"].Value.ToString() == "Açık")
+            {
+                btn_Cozuldu.Enabled = true;
+            }
+            else
+            {
+                btn_Cozuldu.Enabled = false;
+            }
         }
 
-        private void btnCozuldu_Click(object sender, EventArgs e)
+        private void btn_Cozuldu_Click(object sender, EventArgs e)
         {
-            if (dgvBildirimler.SelectedRows.Count == 0)
+            if (dgv_Bildirimler.SelectedRows.Count == 0)
             {
                 return;
             }
 
-            int no = Convert.ToInt32(dgvBildirimler.SelectedRows[0].Cells["No"].Value);
+            int no;
+            try
+            {
+                no = Convert.ToInt32(dgv_Bildirimler.SelectedRows[0].Cells["No"].Value);
+            }
+            catch (FormatException)
+            {
+                Veri.Uyar("Bildirim numarası okunamadı.");
+                return;
+            }
+            catch (InvalidCastException)
+            {
+                Veri.Uyar("Bildirim numarası boş.");
+                return;
+            }
             DialogResult cevap = MessageBox.Show("#" + no + " numaralı bildirim çözüldü olarak işaretlensin mi?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (cevap == DialogResult.Yes)
             {
-                Veri.Bildirimler.Rows.Find(no)["Durum"] = "Çözüldü";
-                Veri.Kaydet();
+                MySqlCommand komut = new MySqlCommand("UPDATE bildirimler SET Durum = 'Çözüldü' WHERE No = @no");
+                komut.Parameters.AddWithValue("@no", no);
+                if (!Veri.Calistir(komut))
+                {
+                    return;
+                }
+                Veri.BildirimleriYenile();
                 BildirimSayisiniYaz();
-                dgvBildirimler.ClearSelection();
+                dgv_Bildirimler.ClearSelection();
             }
         }
 
-        private void txtArama_TextChanged(object sender, EventArgs e)
+        private void txtb_Arama_TextChanged(object sender, EventArgs e)
         {
-            // filtreyi bozan karakterleri at
-            string aranan = txtArama.Text.Trim();
+            string aranan = txtb_Arama.Text.Trim();
             aranan = aranan.Replace("'", "").Replace("*", "").Replace("%", "").Replace("[", "").Replace("]", "");
 
             if (aranan == "")
@@ -159,10 +165,10 @@ namespace DeskFlow
             {
                 kullaniciGorunum.RowFilter = "AdSoyad LIKE '%" + aranan + "%' OR Eposta LIKE '%" + aranan + "%'";
             }
-            dgvKullanicilar.ClearSelection();
+            dgv_Kullanicilar.ClearSelection();
         }
 
-        private void btnRapor_Click(object sender, EventArgs e)
+        private void btn_Rapor_Click(object sender, EventArgs e)
         {
             SaveFileDialog kaydet = new SaveFileDialog();
             kaydet.Filter = "CSV Dosyası (*.csv)|*.csv";
@@ -173,75 +179,85 @@ namespace DeskFlow
                 return;
             }
 
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine("No;Tarih;Gönderen;Konum;Tür;Öncelik;Durum;Açıklama");
+            string metin = "No;Tarih;Gönderen;Konum;Tür;Öncelik;Durum;Açıklama\r\n";
 
-            foreach (DataRow b in Veri.Bildirimler.Rows)
+            for (int i = 0; i < Veri.Bildirimler.Rows.Count; i++)
             {
-                // açıklamadaki ; işareti sütunları kaydırmasın
+                DataRow b = Veri.Bildirimler.Rows[i];
                 string aciklama = b["Aciklama"].ToString().Replace(";", ",");
-                sb.AppendLine(b["No"] + ";" + b["Tarih"] + ";" + b["Gonderen"] + ";" + b["Konum"] + ";"
-                            + b["Tur"] + ";" + b["Oncelik"] + ";" + b["Durum"] + ";" + aciklama);
+                metin += b["No"] + ";" + b["Tarih"] + ";" + b["Gonderen"] + ";" + b["Konum"] + ";"
+                       + b["Tur"] + ";" + b["Oncelik"] + ";" + b["Durum"] + ";" + aciklama + "\r\n";
             }
 
             try
             {
-                File.WriteAllText(kaydet.FileName, sb.ToString(), Encoding.UTF8);
+                File.WriteAllText(kaydet.FileName, metin, Encoding.UTF8);
                 MessageBox.Show("Rapor kaydedildi:\r\n" + kaydet.FileName, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (IOException)
             {
-                // dosya Excel'de açıksa yazılamaz
                 MessageBox.Show("Dosya kaydedilemedi. Excel'de açıksa kapatıp tekrar deneyin.", "Kayıt Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show("Bu klasöre yazma izniniz yok, başka bir yer seçin.", "Kayıt Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void btnAnaMenu_Click(object sender, EventArgs e)
+        private void btn_AnaMenu_Click(object sender, EventArgs e)
         {
             Close();
         }
 
         private void SayilariGuncelle()
         {
-            int yonetici = Veri.Kullanicilar.Select("Rol = 'Ofis Yöneticisi'").Length;
-            lblToplam.Text = "Toplam: " + Veri.Kullanicilar.Rows.Count + " kullanıcı, " + yonetici + " yönetici";
+            int yonetici = Veri.Kullanicilar.Select("Rol = 'Admin'").Length;
+            lbl_Toplam.Text = "Toplam: " + Veri.Kullanicilar.Rows.Count + " kullanıcı, " + yonetici + " admin";
         }
 
-        private void chkSifreleriGoster_CheckedChanged(object sender, EventArgs e)
+        private void chk_SifreleriGoster_CheckedChanged(object sender, EventArgs e)
         {
-            dgvKullanicilar.Columns["Sifre"].Visible = chkSifreleriGoster.Checked;
-        }
-
-        private void dgvKullanicilar_SelectionChanged(object sender, EventArgs e)
-        {
-            bool secili = dgvKullanicilar.SelectedRows.Count > 0;
-            btnGuncelle.Enabled = secili;
-            btnKullaniciSil.Enabled = secili;
-            if (!secili)
+            if (chk_SifreleriGoster.Checked)
             {
-                return;
-            }
-
-            DataGridViewRow satir = dgvKullanicilar.SelectedRows[0];
-            txtAdSoyad.Text = satir.Cells["AdSoyad"].Value.ToString();
-            txtEposta.Text = satir.Cells["Eposta"].Value.ToString();
-            txtSifre.Text = satir.Cells["Sifre"].Value.ToString();
-            cboRol.SelectedItem = satir.Cells["Rol"].Value.ToString();
-
-            if (txtEposta.Text == Veri.Aktif.Eposta)
-            {
-                btnKullaniciSil.Enabled = false;
-                lblYonetimDurum.Text = "Bu sizin hesabınız, silinemez.";
+                dgv_Kullanicilar.Columns["Sifre"].Visible = true;
             }
             else
             {
-                lblYonetimDurum.Text = txtAdSoyad.Text + " seçildi.";
+                dgv_Kullanicilar.Columns["Sifre"].Visible = false;
+            }
+        }
+
+        private void dgv_Kullanicilar_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgv_Kullanicilar.SelectedRows.Count == 0)
+            {
+                btn_Guncelle.Enabled = false;
+                btn_KullaniciSil.Enabled = false;
+                return;
+            }
+            btn_Guncelle.Enabled = true;
+            btn_KullaniciSil.Enabled = true;
+
+            DataGridViewRow satir = dgv_Kullanicilar.SelectedRows[0];
+            txtb_AdSoyad.Text = satir.Cells["AdSoyad"].Value.ToString();
+            txtb_Eposta.Text = satir.Cells["Eposta"].Value.ToString();
+            txtb_Sifre.Text = satir.Cells["Sifre"].Value.ToString();
+            cmb_Rol.SelectedItem = satir.Cells["Rol"].Value.ToString();
+
+            if (txtb_Eposta.Text == Veri.Aktif.Eposta)
+            {
+                btn_KullaniciSil.Enabled = false;
+                lbl_YonetimDurum.Text = "Bu sizin hesabınız, silinemez.";
+            }
+            else
+            {
+                lbl_YonetimDurum.Text = txtb_AdSoyad.Text + " seçildi.";
             }
         }
 
         private Kullanici FormdanKullaniciOlustur()
         {
-            if (cboRol.SelectedIndex == -1)
+            if (cmb_Rol.SelectedIndex == -1)
             {
                 Veri.Uyar("Bir rol seçin.");
                 return null;
@@ -249,7 +265,7 @@ namespace DeskFlow
 
             try
             {
-                return Kullanici.Olustur(cboRol.Text, txtAdSoyad.Text, txtEposta.Text, txtSifre.Text);
+                return Kullanici.Olustur(cmb_Rol.Text, txtb_AdSoyad.Text, txtb_Eposta.Text, txtb_Sifre.Text);
             }
             catch (ArgumentException ex)
             {
@@ -258,7 +274,7 @@ namespace DeskFlow
             }
         }
 
-        private void btnKullaniciEkle_Click(object sender, EventArgs e)
+        private void btn_KullaniciEkle_Click(object sender, EventArgs e)
         {
             Kullanici yeni = FormdanKullaniciOlustur();
             if (yeni == null)
@@ -272,17 +288,25 @@ namespace DeskFlow
                 return;
             }
 
-            Veri.Kullanicilar.Rows.Add(yeni.AdSoyad, yeni.Eposta, yeni.Sifre, yeni.RolAdi);
-            Veri.Kaydet();
+            MySqlCommand komut = new MySqlCommand("INSERT INTO kullanicilar (AdSoyad, Eposta, Sifre, Rol) VALUES (@ad, @eposta, @sifre, @rol)");
+            komut.Parameters.AddWithValue("@ad", yeni.AdSoyad);
+            komut.Parameters.AddWithValue("@eposta", yeni.Eposta);
+            komut.Parameters.AddWithValue("@sifre", yeni.Sifre);
+            komut.Parameters.AddWithValue("@rol", yeni.RolAdi);
+            if (!Veri.Calistir(komut))
+            {
+                return;
+            }
+            Veri.KullanicilariYenile();
             SayilariGuncelle();
-            lblYonetimDurum.Text = yeni.AdSoyad + " eklendi (" + yeni.RolAdi + ").";
+            lbl_YonetimDurum.Text = yeni.AdSoyad + " eklendi (" + yeni.RolAdi + ").";
             MessageBox.Show("Kullanıcı eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Temizle();
         }
 
-        private void btnGuncelle_Click(object sender, EventArgs e)
+        private void btn_Guncelle_Click(object sender, EventArgs e)
         {
-            if (dgvKullanicilar.SelectedRows.Count == 0)
+            if (dgv_Kullanicilar.SelectedRows.Count == 0)
             {
                 return;
             }
@@ -293,8 +317,7 @@ namespace DeskFlow
                 return;
             }
 
-            string eskiEposta = dgvKullanicilar.SelectedRows[0].Cells["Eposta"].Value.ToString();
-            bool kendisi = eskiEposta == Veri.Aktif.Eposta;
+            string eskiEposta = dgv_Kullanicilar.SelectedRows[0].Cells["Eposta"].Value.ToString();
 
             if (yeni.Eposta != eskiEposta && Veri.Kullanicilar.Rows.Find(yeni.Eposta) != null)
             {
@@ -302,70 +325,75 @@ namespace DeskFlow
                 return;
             }
 
-            if (kendisi && !yeni.YonetimPaneliGirebilir)
+            if (eskiEposta == Veri.Aktif.Eposta && !yeni.YonetimPaneliGirebilir)
             {
                 Veri.Uyar("Kendi yönetici yetkinizi kaldıramazsınız.");
                 return;
             }
 
-            DataRow satir = Veri.Kullanicilar.Rows.Find(eskiEposta);
-            satir["AdSoyad"] = yeni.AdSoyad;
-            satir["Eposta"] = yeni.Eposta;
-            satir["Sifre"] = yeni.Sifre;
-            satir["Rol"] = yeni.RolAdi;
-            Veri.Kaydet();
+            MySqlCommand komut = new MySqlCommand("UPDATE kullanicilar SET AdSoyad = @ad, Eposta = @eposta, Sifre = @sifre, Rol = @rol WHERE Eposta = @eski");
+            komut.Parameters.AddWithValue("@ad", yeni.AdSoyad);
+            komut.Parameters.AddWithValue("@eposta", yeni.Eposta);
+            komut.Parameters.AddWithValue("@sifre", yeni.Sifre);
+            komut.Parameters.AddWithValue("@rol", yeni.RolAdi);
+            komut.Parameters.AddWithValue("@eski", eskiEposta);
+            if (!Veri.Calistir(komut))
+            {
+                return;
+            }
+            Veri.KullanicilariYenile();
 
-            if (kendisi)
+            if (eskiEposta == Veri.Aktif.Eposta)
             {
                 Veri.Aktif = yeni;
             }
 
             SayilariGuncelle();
-            lblYonetimDurum.Text = yeni.AdSoyad + " güncellendi.";
+            lbl_YonetimDurum.Text = yeni.AdSoyad + " güncellendi.";
             MessageBox.Show("Kullanıcı bilgileri güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        private void btnKullaniciSil_Click(object sender, EventArgs e)
+        private void btn_KullaniciSil_Click(object sender, EventArgs e)
         {
-            if (dgvKullanicilar.SelectedRows.Count == 0)
+            if (dgv_Kullanicilar.SelectedRows.Count == 0)
             {
                 return;
             }
 
-            string eposta = dgvKullanicilar.SelectedRows[0].Cells["Eposta"].Value.ToString();
-            string ad = dgvKullanicilar.SelectedRows[0].Cells["AdSoyad"].Value.ToString();
+            string eposta = dgv_Kullanicilar.SelectedRows[0].Cells["Eposta"].Value.ToString();
+            string ad = dgv_Kullanicilar.SelectedRows[0].Cells["AdSoyad"].Value.ToString();
 
             DialogResult cevap = MessageBox.Show(ad + " silinsin mi?", "Silme Onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (cevap == DialogResult.Yes)
             {
-                Veri.Kullanicilar.Rows.Remove(Veri.Kullanicilar.Rows.Find(eposta));
-                Veri.Kaydet();
+                MySqlCommand komut = new MySqlCommand("DELETE FROM kullanicilar WHERE Eposta = @eposta");
+                komut.Parameters.AddWithValue("@eposta", eposta);
+                if (!Veri.Calistir(komut))
+                {
+                    return;
+                }
+                Veri.KullanicilariYenile();
                 SayilariGuncelle();
                 Temizle();
-                lblYonetimDurum.Text = ad + " silindi.";
+                lbl_YonetimDurum.Text = ad + " silindi.";
             }
         }
 
-        private void btnTemizle_Click(object sender, EventArgs e)
+        private void btn_Temizle_Click(object sender, EventArgs e)
         {
             Temizle();
         }
 
         private void Temizle()
         {
-            dgvKullanicilar.ClearSelection();
-            txtAdSoyad.Clear();
-            txtEposta.Clear();
-            txtSifre.Clear();
-            cboRol.SelectedIndex = -1;
-            btnGuncelle.Enabled = false;
-            btnKullaniciSil.Enabled = false;
-            txtAdSoyad.Focus();
-        }
-
-        private void pnlBildirimListe_Paint(object sender, PaintEventArgs e)
-        {
-
+            dgv_Kullanicilar.ClearSelection();
+            txtb_AdSoyad.Clear();
+            txtb_Eposta.Clear();
+            txtb_Sifre.Clear();
+            cmb_Rol.SelectedIndex = -1;
+            btn_Guncelle.Enabled = false;
+            btn_KullaniciSil.Enabled = false;
+            txtb_AdSoyad.Focus();
         }
     }
 }

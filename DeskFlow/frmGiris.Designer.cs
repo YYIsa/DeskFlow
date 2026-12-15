@@ -17,272 +17,214 @@ namespace DeskFlow
 
         private void InitializeComponent()
         {
-            this.pnlMarka = new System.Windows.Forms.Panel();
-            this.lblOzellik3 = new System.Windows.Forms.Label();
-            this.lblOzellik2 = new System.Windows.Forms.Label();
-            this.lblOzellik1 = new System.Windows.Forms.Label();
-            this.lblSlogan = new System.Windows.Forms.Label();
-            this.lblLogo = new System.Windows.Forms.Label();
-            this.picLogo = new System.Windows.Forms.PictureBox();
-            this.lblHosgeldin = new System.Windows.Forms.Label();
-            this.lblAltBaslik = new System.Windows.Forms.Label();
-            this.lblEposta = new System.Windows.Forms.Label();
-            this.cboEposta = new System.Windows.Forms.ComboBox();
-            this.lblSifre = new System.Windows.Forms.Label();
-            this.txtSifre = new System.Windows.Forms.TextBox();
-            this.chkSifreGoster = new System.Windows.Forms.CheckBox();
-            this.btnGiris = new System.Windows.Forms.Button();
-            this.lblHata = new System.Windows.Forms.Label();
-            this.lblDogrulama = new System.Windows.Forms.Label();
-            this.lblKod = new System.Windows.Forms.Label();
-            this.txtKod = new System.Windows.Forms.TextBox();
-            this.btnYenile = new System.Windows.Forms.Button();
-            this.pnlMarka.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
+            this.pnl_Marka = new System.Windows.Forms.Panel();
+            this.lbl_Ozellik3 = new System.Windows.Forms.Label();
+            this.lbl_Ozellik2 = new System.Windows.Forms.Label();
+            this.lbl_Ozellik1 = new System.Windows.Forms.Label();
+            this.lbl_Slogan = new System.Windows.Forms.Label();
+            this.lbl_Logo = new System.Windows.Forms.Label();
+            this.pic_Logo = new System.Windows.Forms.PictureBox();
+            this.lbl_Hosgeldin = new System.Windows.Forms.Label();
+            this.lbl_AltBaslik = new System.Windows.Forms.Label();
+            this.lbl_Eposta = new System.Windows.Forms.Label();
+            this.cmb_Eposta = new System.Windows.Forms.ComboBox();
+            this.lbl_Sifre = new System.Windows.Forms.Label();
+            this.txtb_Sifre = new System.Windows.Forms.TextBox();
+            this.chk_SifreGoster = new System.Windows.Forms.CheckBox();
+            this.btn_Giris = new System.Windows.Forms.Button();
+            this.lbl_Hata = new System.Windows.Forms.Label();
+            this.lbl_Dogrulama = new System.Windows.Forms.Label();
+            this.lbl_Kod = new System.Windows.Forms.Label();
+            this.txtb_Kod = new System.Windows.Forms.TextBox();
+            this.btn_Yenile = new System.Windows.Forms.Button();
+            this.pnl_Marka.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_Logo)).BeginInit();
             this.SuspendLayout();
-            // 
-            // pnlMarka
-            // 
-            this.pnlMarka.BackColor = System.Drawing.Color.SteelBlue;
-            this.pnlMarka.Controls.Add(this.lblOzellik3);
-            this.pnlMarka.Controls.Add(this.lblOzellik2);
-            this.pnlMarka.Controls.Add(this.lblOzellik1);
-            this.pnlMarka.Controls.Add(this.lblSlogan);
-            this.pnlMarka.Controls.Add(this.lblLogo);
-            this.pnlMarka.Controls.Add(this.picLogo);
-            this.pnlMarka.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pnlMarka.Location = new System.Drawing.Point(0, 0);
-            this.pnlMarka.Name = "pnlMarka";
-            this.pnlMarka.Size = new System.Drawing.Size(320, 432);
-            this.pnlMarka.TabIndex = 0;
-            // 
-            // lblOzellik3
-            // 
-            this.lblOzellik3.AutoSize = true;
-            this.lblOzellik3.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblOzellik3.ForeColor = System.Drawing.Color.White;
-            this.lblOzellik3.Location = new System.Drawing.Point(40, 310);
-            this.lblOzellik3.Name = "lblOzellik3";
-            this.lblOzellik3.Size = new System.Drawing.Size(149, 19);
-            this.lblOzellik3.TabIndex = 4;
-            this.lblOzellik3.Text = "Bilgisayar Programcılığı";
-            // 
-            // lblOzellik2
-            // 
-            this.lblOzellik2.AutoSize = true;
-            this.lblOzellik2.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblOzellik2.ForeColor = System.Drawing.Color.White;
-            this.lblOzellik2.Location = new System.Drawing.Point(40, 280);
-            this.lblOzellik2.Name = "lblOzellik2";
-            this.lblOzellik2.Size = new System.Drawing.Size(123, 19);
-            this.lblOzellik2.TabIndex = 3;
-            this.lblOzellik2.Text = "Doğuş Üniversitesi";
-            this.lblOzellik2.Click += new System.EventHandler(this.lblOzellik2_Click);
-            // 
-            // lblOzellik1
-            // 
-            this.lblOzellik1.AutoSize = true;
-            this.lblOzellik1.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblOzellik1.ForeColor = System.Drawing.Color.White;
-            this.lblOzellik1.Location = new System.Drawing.Point(40, 250);
-            this.lblOzellik1.Name = "lblOzellik1";
-            this.lblOzellik1.Size = new System.Drawing.Size(213, 19);
-            this.lblOzellik1.TabIndex = 2;
-            this.lblOzellik1.Text = "Görsel Programlama Dersi Projesi";
-            // 
-            // lblSlogan
-            // 
-            this.lblSlogan.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.lblSlogan.ForeColor = System.Drawing.Color.White;
-            this.lblSlogan.Location = new System.Drawing.Point(40, 168);
-            this.lblSlogan.Name = "lblSlogan";
-            this.lblSlogan.Size = new System.Drawing.Size(250, 45);
-            this.lblSlogan.TabIndex = 1;
-            this.lblSlogan.Text = "Ofis ve Masa Rezervasyon Sistemi";
-            // 
-            // lblLogo
-            // 
-            this.lblLogo.AutoSize = true;
-            this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold);
-            this.lblLogo.ForeColor = System.Drawing.Color.White;
-            this.lblLogo.Location = new System.Drawing.Point(36, 110);
-            this.lblLogo.Name = "lblLogo";
-            this.lblLogo.Size = new System.Drawing.Size(193, 51);
-            this.lblLogo.TabIndex = 0;
-            this.lblLogo.Text = "DeskFlow";
-            // 
-            // picLogo
-            // 
-            this.picLogo.BackColor = System.Drawing.Color.Transparent;
-            this.picLogo.Image = global::DeskFlow.Properties.Resources.logo;
-            this.picLogo.Location = new System.Drawing.Point(42, 24);
-            this.picLogo.Name = "picLogo";
-            this.picLogo.Size = new System.Drawing.Size(72, 80);
-            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picLogo.TabIndex = 5;
-            this.picLogo.TabStop = false;
-            // 
-            // lblHosgeldin
-            // 
-            this.lblHosgeldin.AutoSize = true;
-            this.lblHosgeldin.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblHosgeldin.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblHosgeldin.Location = new System.Drawing.Point(370, 40);
-            this.lblHosgeldin.Name = "lblHosgeldin";
-            this.lblHosgeldin.Size = new System.Drawing.Size(179, 32);
-            this.lblHosgeldin.TabIndex = 1;
-            this.lblHosgeldin.Text = "Kullanıcı Girişi";
-            // 
-            // lblAltBaslik
-            // 
-            this.lblAltBaslik.AutoSize = true;
-            this.lblAltBaslik.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.lblAltBaslik.Location = new System.Drawing.Point(372, 76);
-            this.lblAltBaslik.Name = "lblAltBaslik";
-            this.lblAltBaslik.Size = new System.Drawing.Size(139, 15);
-            this.lblAltBaslik.TabIndex = 2;
-            this.lblAltBaslik.Text = "Lütfen bilgilerinizi giriniz.";
-            // 
-            // lblEposta
-            // 
-            this.lblEposta.AutoSize = true;
-            this.lblEposta.Location = new System.Drawing.Point(372, 118);
-            this.lblEposta.Name = "lblEposta";
-            this.lblEposta.Size = new System.Drawing.Size(47, 15);
-            this.lblEposta.TabIndex = 3;
-            this.lblEposta.Text = "E-posta";
-            // 
-            // cboEposta
-            // 
-            this.cboEposta.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.cboEposta.FormattingEnabled = true;
-            this.cboEposta.Location = new System.Drawing.Point(372, 138);
-            this.cboEposta.Name = "cboEposta";
-            this.cboEposta.Size = new System.Drawing.Size(340, 28);
-            this.cboEposta.TabIndex = 4;
-            this.cboEposta.SelectedIndexChanged += new System.EventHandler(this.cboEposta_SelectedIndexChanged);
-            // 
-            // lblSifre
-            // 
-            this.lblSifre.AutoSize = true;
-            this.lblSifre.Location = new System.Drawing.Point(372, 180);
-            this.lblSifre.Name = "lblSifre";
-            this.lblSifre.Size = new System.Drawing.Size(30, 15);
-            this.lblSifre.TabIndex = 5;
-            this.lblSifre.Text = "Şifre";
-            // 
-            // txtSifre
-            // 
-            this.txtSifre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtSifre.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtSifre.Location = new System.Drawing.Point(372, 200);
-            this.txtSifre.Name = "txtSifre";
-            this.txtSifre.Size = new System.Drawing.Size(340, 27);
-            this.txtSifre.TabIndex = 6;
-            this.txtSifre.UseSystemPasswordChar = true;
-            // 
-            // chkSifreGoster
-            // 
-            this.chkSifreGoster.AutoSize = true;
-            this.chkSifreGoster.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.chkSifreGoster.Location = new System.Drawing.Point(372, 233);
-            this.chkSifreGoster.Name = "chkSifreGoster";
-            this.chkSifreGoster.Size = new System.Drawing.Size(94, 19);
-            this.chkSifreGoster.TabIndex = 7;
-            this.chkSifreGoster.Text = "Şifreyi göster";
-            this.chkSifreGoster.UseVisualStyleBackColor = true;
-            this.chkSifreGoster.CheckedChanged += new System.EventHandler(this.chkSifreGoster_CheckedChanged);
-            // 
-            // btnGiris
-            // 
-            this.btnGiris.BackColor = System.Drawing.Color.SteelBlue;
-            this.btnGiris.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnGiris.FlatAppearance.BorderSize = 0;
-            this.btnGiris.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGiris.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.btnGiris.ForeColor = System.Drawing.Color.White;
-            this.btnGiris.Location = new System.Drawing.Point(372, 334);
-            this.btnGiris.Name = "btnGiris";
-            this.btnGiris.Size = new System.Drawing.Size(340, 42);
-            this.btnGiris.TabIndex = 13;
-            this.btnGiris.Text = "Giriş Yap";
-            this.btnGiris.UseVisualStyleBackColor = false;
-            this.btnGiris.Click += new System.EventHandler(this.btnGiris_Click);
-            // 
-            // lblHata
-            // 
-            this.lblHata.AutoSize = true;
-            this.lblHata.ForeColor = System.Drawing.Color.Firebrick;
-            this.lblHata.Location = new System.Drawing.Point(372, 386);
-            this.lblHata.Name = "lblHata";
-            this.lblHata.Size = new System.Drawing.Size(134, 15);
-            this.lblHata.TabIndex = 14;
-            this.lblHata.Text = "E-posta veya şifre hatalı.";
-            this.lblHata.Visible = false;
-            this.lblHata.Click += new System.EventHandler(this.lblHata_Click);
-            // 
-            // lblDogrulama
-            // 
-            this.lblDogrulama.AutoSize = true;
-            this.lblDogrulama.Location = new System.Drawing.Point(372, 266);
-            this.lblDogrulama.Name = "lblDogrulama";
-            this.lblDogrulama.Size = new System.Drawing.Size(143, 15);
-            this.lblDogrulama.TabIndex = 10;
-            this.lblDogrulama.Text = "Gördüğünüz sayıyı yazınız";
-            // 
-            // lblKod
-            // 
-            this.lblKod.BackColor = System.Drawing.Color.Gainsboro;
-            this.lblKod.Font = new System.Drawing.Font("Consolas", 14F, System.Drawing.FontStyle.Bold);
-            this.lblKod.ForeColor = System.Drawing.Color.SteelBlue;
-            this.lblKod.Location = new System.Drawing.Point(372, 286);
-            this.lblKod.Name = "lblKod";
-            this.lblKod.Size = new System.Drawing.Size(100, 30);
-            this.lblKod.TabIndex = 0;
-            this.lblKod.Text = "0000";
-            this.lblKod.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // txtKod
-            // 
-            this.txtKod.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtKod.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtKod.Location = new System.Drawing.Point(482, 287);
-            this.txtKod.MaxLength = 4;
-            this.txtKod.Name = "txtKod";
-            this.txtKod.Size = new System.Drawing.Size(120, 27);
-            this.txtKod.TabIndex = 11;
-            // 
-            // btnYenile
-            // 
-            this.btnYenile.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btnYenile.Location = new System.Drawing.Point(612, 286);
-            this.btnYenile.Name = "btnYenile";
-            this.btnYenile.Size = new System.Drawing.Size(100, 30);
-            this.btnYenile.TabIndex = 12;
-            this.btnYenile.Text = "Yenile";
-            this.btnYenile.Click += new System.EventHandler(this.btnYenile_Click);
-            // 
-            // frmGiris
-            // 
-            this.AcceptButton = this.btnGiris;
+            this.pnl_Marka.BackColor = System.Drawing.Color.SteelBlue;
+            this.pnl_Marka.Controls.Add(this.lbl_Ozellik3);
+            this.pnl_Marka.Controls.Add(this.lbl_Ozellik2);
+            this.pnl_Marka.Controls.Add(this.lbl_Ozellik1);
+            this.pnl_Marka.Controls.Add(this.lbl_Slogan);
+            this.pnl_Marka.Controls.Add(this.lbl_Logo);
+            this.pnl_Marka.Controls.Add(this.pic_Logo);
+            this.pnl_Marka.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnl_Marka.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Marka.Name = "pnl_Marka";
+            this.pnl_Marka.Size = new System.Drawing.Size(320, 432);
+            this.pnl_Marka.TabIndex = 0;
+            this.lbl_Ozellik3.AutoSize = true;
+            this.lbl_Ozellik3.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lbl_Ozellik3.ForeColor = System.Drawing.Color.White;
+            this.lbl_Ozellik3.Location = new System.Drawing.Point(40, 310);
+            this.lbl_Ozellik3.Name = "lbl_Ozellik3";
+            this.lbl_Ozellik3.Size = new System.Drawing.Size(149, 19);
+            this.lbl_Ozellik3.TabIndex = 4;
+            this.lbl_Ozellik3.Text = "Bilgisayar Programcılığı";
+            this.lbl_Ozellik2.AutoSize = true;
+            this.lbl_Ozellik2.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lbl_Ozellik2.ForeColor = System.Drawing.Color.White;
+            this.lbl_Ozellik2.Location = new System.Drawing.Point(40, 280);
+            this.lbl_Ozellik2.Name = "lbl_Ozellik2";
+            this.lbl_Ozellik2.Size = new System.Drawing.Size(123, 19);
+            this.lbl_Ozellik2.TabIndex = 3;
+            this.lbl_Ozellik2.Text = "Doğuş Üniversitesi";
+            this.lbl_Ozellik1.AutoSize = true;
+            this.lbl_Ozellik1.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lbl_Ozellik1.ForeColor = System.Drawing.Color.White;
+            this.lbl_Ozellik1.Location = new System.Drawing.Point(40, 250);
+            this.lbl_Ozellik1.Name = "lbl_Ozellik1";
+            this.lbl_Ozellik1.Size = new System.Drawing.Size(213, 19);
+            this.lbl_Ozellik1.TabIndex = 2;
+            this.lbl_Ozellik1.Text = "Görsel Programlama Dersi Projesi";
+            this.lbl_Slogan.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.lbl_Slogan.ForeColor = System.Drawing.Color.White;
+            this.lbl_Slogan.Location = new System.Drawing.Point(40, 168);
+            this.lbl_Slogan.Name = "lbl_Slogan";
+            this.lbl_Slogan.Size = new System.Drawing.Size(250, 45);
+            this.lbl_Slogan.TabIndex = 1;
+            this.lbl_Slogan.Text = "Ofis ve Masa Rezervasyon Sistemi";
+            this.lbl_Logo.AutoSize = true;
+            this.lbl_Logo.Font = new System.Drawing.Font("Segoe UI", 28F, System.Drawing.FontStyle.Bold);
+            this.lbl_Logo.ForeColor = System.Drawing.Color.White;
+            this.lbl_Logo.Location = new System.Drawing.Point(36, 110);
+            this.lbl_Logo.Name = "lbl_Logo";
+            this.lbl_Logo.Size = new System.Drawing.Size(193, 51);
+            this.lbl_Logo.TabIndex = 0;
+            this.lbl_Logo.Text = "DeskFlow";
+            this.pic_Logo.BackColor = System.Drawing.Color.Transparent;
+            this.pic_Logo.Image = global::DeskFlow.Properties.Resources.logo;
+            this.pic_Logo.Location = new System.Drawing.Point(42, 24);
+            this.pic_Logo.Name = "pic_Logo";
+            this.pic_Logo.Size = new System.Drawing.Size(72, 80);
+            this.pic_Logo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pic_Logo.TabIndex = 5;
+            this.pic_Logo.TabStop = false;
+            this.lbl_Hosgeldin.AutoSize = true;
+            this.lbl_Hosgeldin.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lbl_Hosgeldin.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lbl_Hosgeldin.Location = new System.Drawing.Point(370, 40);
+            this.lbl_Hosgeldin.Name = "lbl_Hosgeldin";
+            this.lbl_Hosgeldin.Size = new System.Drawing.Size(179, 32);
+            this.lbl_Hosgeldin.TabIndex = 1;
+            this.lbl_Hosgeldin.Text = "Kullanıcı Girişi";
+            this.lbl_AltBaslik.AutoSize = true;
+            this.lbl_AltBaslik.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.lbl_AltBaslik.Location = new System.Drawing.Point(372, 76);
+            this.lbl_AltBaslik.Name = "lbl_AltBaslik";
+            this.lbl_AltBaslik.Size = new System.Drawing.Size(139, 15);
+            this.lbl_AltBaslik.TabIndex = 2;
+            this.lbl_AltBaslik.Text = "Lütfen bilgilerinizi giriniz.";
+            this.lbl_Eposta.AutoSize = true;
+            this.lbl_Eposta.Location = new System.Drawing.Point(372, 118);
+            this.lbl_Eposta.Name = "lbl_Eposta";
+            this.lbl_Eposta.Size = new System.Drawing.Size(47, 15);
+            this.lbl_Eposta.TabIndex = 3;
+            this.lbl_Eposta.Text = "E-posta";
+            this.cmb_Eposta.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.cmb_Eposta.FormattingEnabled = true;
+            this.cmb_Eposta.Location = new System.Drawing.Point(372, 138);
+            this.cmb_Eposta.DisplayMember = "Eposta";
+            this.cmb_Eposta.Name = "cmb_Eposta";
+            this.cmb_Eposta.Size = new System.Drawing.Size(340, 28);
+            this.cmb_Eposta.TabIndex = 4;
+            this.cmb_Eposta.SelectedIndexChanged += new System.EventHandler(this.cmb_Eposta_SelectedIndexChanged);
+            this.lbl_Sifre.AutoSize = true;
+            this.lbl_Sifre.Location = new System.Drawing.Point(372, 180);
+            this.lbl_Sifre.Name = "lbl_Sifre";
+            this.lbl_Sifre.Size = new System.Drawing.Size(30, 15);
+            this.lbl_Sifre.TabIndex = 5;
+            this.lbl_Sifre.Text = "Şifre";
+            this.txtb_Sifre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtb_Sifre.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtb_Sifre.Location = new System.Drawing.Point(372, 200);
+            this.txtb_Sifre.Name = "txtb_Sifre";
+            this.txtb_Sifre.Size = new System.Drawing.Size(340, 27);
+            this.txtb_Sifre.TabIndex = 6;
+            this.txtb_Sifre.UseSystemPasswordChar = true;
+            this.chk_SifreGoster.AutoSize = true;
+            this.chk_SifreGoster.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.chk_SifreGoster.Location = new System.Drawing.Point(372, 233);
+            this.chk_SifreGoster.Name = "chk_SifreGoster";
+            this.chk_SifreGoster.Size = new System.Drawing.Size(94, 19);
+            this.chk_SifreGoster.TabIndex = 7;
+            this.chk_SifreGoster.Text = "Şifreyi göster";
+            this.chk_SifreGoster.UseVisualStyleBackColor = true;
+            this.chk_SifreGoster.CheckedChanged += new System.EventHandler(this.chk_SifreGoster_CheckedChanged);
+            this.btn_Giris.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btn_Giris.Location = new System.Drawing.Point(372, 334);
+            this.btn_Giris.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Giris.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Giris.FlatAppearance.BorderSize = 0;
+            this.btn_Giris.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Giris.ForeColor = System.Drawing.Color.White;
+            this.btn_Giris.UseVisualStyleBackColor = false;
+            this.btn_Giris.Name = "btn_Giris";
+            this.btn_Giris.Size = new System.Drawing.Size(340, 42);
+            this.btn_Giris.TabIndex = 13;
+            this.btn_Giris.Text = "Giriş Yap";
+            this.btn_Giris.Click += new System.EventHandler(this.btn_Giris_Click);
+            this.lbl_Hata.AutoSize = true;
+            this.lbl_Hata.ForeColor = System.Drawing.Color.Firebrick;
+            this.lbl_Hata.Location = new System.Drawing.Point(372, 386);
+            this.lbl_Hata.Name = "lbl_Hata";
+            this.lbl_Hata.Size = new System.Drawing.Size(134, 15);
+            this.lbl_Hata.TabIndex = 14;
+            this.lbl_Hata.Text = "E-posta veya şifre hatalı.";
+            this.lbl_Hata.Visible = false;
+            this.lbl_Dogrulama.AutoSize = true;
+            this.lbl_Dogrulama.Location = new System.Drawing.Point(372, 266);
+            this.lbl_Dogrulama.Name = "lbl_Dogrulama";
+            this.lbl_Dogrulama.Size = new System.Drawing.Size(143, 15);
+            this.lbl_Dogrulama.TabIndex = 10;
+            this.lbl_Dogrulama.Text = "Gördüğünüz sayıyı yazınız";
+            this.lbl_Kod.BackColor = System.Drawing.Color.Gainsboro;
+            this.lbl_Kod.Font = new System.Drawing.Font("Consolas", 14F, System.Drawing.FontStyle.Bold);
+            this.lbl_Kod.ForeColor = System.Drawing.Color.SteelBlue;
+            this.lbl_Kod.Location = new System.Drawing.Point(372, 286);
+            this.lbl_Kod.Name = "lbl_Kod";
+            this.lbl_Kod.Size = new System.Drawing.Size(100, 30);
+            this.lbl_Kod.TabIndex = 0;
+            this.lbl_Kod.Text = "0000";
+            this.lbl_Kod.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.txtb_Kod.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtb_Kod.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtb_Kod.Location = new System.Drawing.Point(482, 287);
+            this.txtb_Kod.MaxLength = 4;
+            this.txtb_Kod.Name = "txtb_Kod";
+            this.txtb_Kod.Size = new System.Drawing.Size(120, 27);
+            this.txtb_Kod.TabIndex = 11;
+            this.btn_Yenile.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btn_Yenile.Location = new System.Drawing.Point(612, 286);
+            this.btn_Yenile.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Yenile.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Yenile.FlatAppearance.BorderSize = 0;
+            this.btn_Yenile.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Yenile.ForeColor = System.Drawing.Color.White;
+            this.btn_Yenile.UseVisualStyleBackColor = false;
+            this.btn_Yenile.Name = "btn_Yenile";
+            this.btn_Yenile.Size = new System.Drawing.Size(100, 30);
+            this.btn_Yenile.TabIndex = 12;
+            this.btn_Yenile.Text = "Yenile";
+            this.btn_Yenile.Click += new System.EventHandler(this.btn_Yenile_Click);
+            this.AcceptButton = this.btn_Giris;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(760, 432);
-            this.Controls.Add(this.lblHata);
-            this.Controls.Add(this.btnYenile);
-            this.Controls.Add(this.txtKod);
-            this.Controls.Add(this.lblKod);
-            this.Controls.Add(this.lblDogrulama);
-            this.Controls.Add(this.btnGiris);
-            this.Controls.Add(this.chkSifreGoster);
-            this.Controls.Add(this.txtSifre);
-            this.Controls.Add(this.lblSifre);
-            this.Controls.Add(this.cboEposta);
-            this.Controls.Add(this.lblEposta);
-            this.Controls.Add(this.lblAltBaslik);
-            this.Controls.Add(this.lblHosgeldin);
-            this.Controls.Add(this.pnlMarka);
+            this.Controls.Add(this.lbl_Hata);
+            this.Controls.Add(this.btn_Yenile);
+            this.Controls.Add(this.txtb_Kod);
+            this.Controls.Add(this.lbl_Kod);
+            this.Controls.Add(this.lbl_Dogrulama);
+            this.Controls.Add(this.btn_Giris);
+            this.Controls.Add(this.chk_SifreGoster);
+            this.Controls.Add(this.txtb_Sifre);
+            this.Controls.Add(this.lbl_Sifre);
+            this.Controls.Add(this.cmb_Eposta);
+            this.Controls.Add(this.lbl_Eposta);
+            this.Controls.Add(this.lbl_AltBaslik);
+            this.Controls.Add(this.lbl_Hosgeldin);
+            this.Controls.Add(this.pnl_Marka);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -290,35 +232,34 @@ namespace DeskFlow
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "DeskFlow - Giriş";
             this.Load += new System.EventHandler(this.frmGiris_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
-            this.pnlMarka.ResumeLayout(false);
-            this.pnlMarka.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pic_Logo)).EndInit();
+            this.pnl_Marka.ResumeLayout(false);
+            this.pnl_Marka.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion
 
-        private System.Windows.Forms.Panel pnlMarka;
-        private System.Windows.Forms.Label lblLogo;
-        private System.Windows.Forms.PictureBox picLogo;
-        private System.Windows.Forms.Label lblSlogan;
-        private System.Windows.Forms.Label lblOzellik1;
-        private System.Windows.Forms.Label lblOzellik2;
-        private System.Windows.Forms.Label lblOzellik3;
-        private System.Windows.Forms.Label lblHosgeldin;
-        private System.Windows.Forms.Label lblAltBaslik;
-        private System.Windows.Forms.Label lblEposta;
-        private System.Windows.Forms.ComboBox cboEposta;
-        private System.Windows.Forms.Label lblSifre;
-        private System.Windows.Forms.TextBox txtSifre;
-        private System.Windows.Forms.CheckBox chkSifreGoster;
-        private System.Windows.Forms.Button btnGiris;
-        private System.Windows.Forms.Label lblHata;
-        private System.Windows.Forms.Label lblDogrulama;
-        private System.Windows.Forms.Label lblKod;
-        private System.Windows.Forms.TextBox txtKod;
-        private System.Windows.Forms.Button btnYenile;
+        private System.Windows.Forms.Panel pnl_Marka;
+        private System.Windows.Forms.Label lbl_Logo;
+        private System.Windows.Forms.PictureBox pic_Logo;
+        private System.Windows.Forms.Label lbl_Slogan;
+        private System.Windows.Forms.Label lbl_Ozellik1;
+        private System.Windows.Forms.Label lbl_Ozellik2;
+        private System.Windows.Forms.Label lbl_Ozellik3;
+        private System.Windows.Forms.Label lbl_Hosgeldin;
+        private System.Windows.Forms.Label lbl_AltBaslik;
+        private System.Windows.Forms.Label lbl_Eposta;
+        private System.Windows.Forms.ComboBox cmb_Eposta;
+        private System.Windows.Forms.Label lbl_Sifre;
+        private System.Windows.Forms.TextBox txtb_Sifre;
+        private System.Windows.Forms.CheckBox chk_SifreGoster;
+        private System.Windows.Forms.Button btn_Giris;
+        private System.Windows.Forms.Label lbl_Hata;
+        private System.Windows.Forms.Label lbl_Dogrulama;
+        private System.Windows.Forms.Label lbl_Kod;
+        private System.Windows.Forms.TextBox txtb_Kod;
+        private System.Windows.Forms.Button btn_Yenile;
     }
 }

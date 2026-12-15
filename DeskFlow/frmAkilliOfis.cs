@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace DeskFlow
 {
@@ -16,107 +17,74 @@ namespace DeskFlow
 
         private void frmAkilliOfis_Load(object sender, EventArgs e)
         {
-            ButonRenkleri.Boya(this);
-            cboOda.Items.AddRange(Veri.Odalar);
+            cmb_Oda.Items.AddRange(Veri.Odalar);
 
-            tmrSensor.Tick += tmrSensor_Tick;
-            btnOtomatikSensor.Click += btnOtomatikSensor_Click;
+            lbl_PozisyonAciklama.Text = "Pozisyonunuz: " + Veri.Aktif.RolAdi + "\r\n" + Veri.Aktif.HizmetAciklamasi();
 
-            if (Veri.Aktif is Yonetici)
+            chk_Monitor.Enabled = Veri.Aktif.EkipmanKullanabilir;
+            chk_Dolap.Enabled = Veri.Aktif.EkipmanKullanabilir;
+            chk_Projektor.Enabled = Veri.Aktif.EkipmanKullanabilir;
+            chk_Kahve.Enabled = Veri.Aktif.KahveKullanabilir;
+            chk_Otopark.Enabled = Veri.Aktif.OtoparkKullanabilir;
+
+            if (!Veri.Aktif.EkipmanKullanabilir)
             {
-                grpUyelik.Enabled = false;
-                chkProjektor.Enabled = true;
-                chkOtopark.Enabled = true;
-                lblUyelikAciklama.Text = Veri.Aktif.HizmetAciklamasi();
+                lbl_TalepOzet.Text = "Ekipman Kıdemli Çalışan ve üstüne açıktır.";
+                btn_TalepGonder.Enabled = false;
+            }
+        }
+
+        private void btn_TalepGonder_Click(object sender, EventArgs e)
+        {
+            string secilenler = "";
+            if (chk_Monitor.Checked)
+            {
+                secilenler += "Ek monitör, ";
+            }
+            if (chk_Dolap.Checked)
+            {
+                secilenler += "Kilitli dolap, ";
+            }
+            if (chk_Kahve.Checked)
+            {
+                secilenler += "Kahve servisi, ";
+            }
+            if (chk_Projektor.Checked)
+            {
+                secilenler += "Projektör, ";
+            }
+            if (chk_Otopark.Checked)
+            {
+                secilenler += "Kapalı otopark, ";
+            }
+
+            if (secilenler == "")
+            {
+                Veri.Uyar("En az bir ekipman seçin.");
                 return;
             }
 
-            rdbStandart.Checked = Veri.Aktif.RolAdi == "Standart Üye";
-            rdbPro.Checked = Veri.Aktif.RolAdi == "Pro Üye";
-            rdbKurumsal.Checked = Veri.Aktif.RolAdi == "Kurumsal Üye";
-            HizmetleriGoster();
-        }
-
-        private Kullanici SecilenUyelik()
-        {
-            string seviye = "Standart Üye";
-            if (rdbKurumsal.Checked)
-            {
-                seviye = "Kurumsal Üye";
-            }
-            else if (rdbPro.Checked)
-            {
-                seviye = "Pro Üye";
-            }
-
-            return Kullanici.Olustur(seviye, Veri.Aktif.AdSoyad, Veri.Aktif.Eposta, Veri.Aktif.Sifre);
-        }
-
-        private void HizmetleriGoster()
-        {
-            Kullanici secilen = SecilenUyelik();
-
-            chkProjektor.Enabled = secilen.ProjektorKullanabilir;
-            chkOtopark.Enabled = secilen.OtoparkKullanabilir;
-            if (!chkProjektor.Enabled)
-            {
-                chkProjektor.Checked = false;
-            }
-            if (!chkOtopark.Enabled)
-            {
-                chkOtopark.Checked = false;
-            }
-
-            lblUyelikAciklama.Text = secilen.HizmetAciklamasi() + " (aylık " + secilen.AylikUcret + " TL)";
-        }
-
-        private void Uyelik_CheckedChanged(object sender, EventArgs e)
-        {
-            RadioButton rdb = (RadioButton)sender;
-            if (rdb.Checked)
-            {
-                HizmetleriGoster();
-            }
-        }
-
-        private void btnUyelikKaydet_Click(object sender, EventArgs e)
-        {
-            int ekUcret = 0;
-            if (chkMonitor.Checked) ekUcret += 50;
-            if (chkDolap.Checked) ekUcret += 30;
-            if (chkKahve.Checked) ekUcret += 40;
-            if (chkProjektor.Checked) ekUcret += 100;
-            if (chkOtopark.Checked) ekUcret += 75;
-
-            if (!(Veri.Aktif is Yonetici))
-            {
-                Kullanici yeni = SecilenUyelik();
-                Veri.Kullanicilar.Rows.Find(Veri.Aktif.Eposta)["Rol"] = yeni.RolAdi;
-                Veri.Aktif = yeni;
-                Veri.Kaydet();
-            }
-
-            int toplam = Veri.Aktif.AylikUcret + ekUcret;
-            lblEkUcret.Text = "Aylık: " + Veri.Aktif.AylikUcret + " + " + ekUcret + " = " + toplam + " TL";
-            OlayEkle("Üyelik: " + Veri.Aktif.RolAdi + ", aylık " + toplam + " TL");
-            MessageBox.Show("Üyeliğiniz güncellendi: " + Veri.Aktif.RolAdi, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            secilenler = secilenler.Substring(0, secilenler.Length - 2);
+            lbl_TalepOzet.Text = "Seçilen ekipman: " + secilenler;
+            OlayEkle(Veri.Aktif.AdSoyad + " talep etti: " + secilenler);
+            MessageBox.Show("Ekipman talebiniz alındı:\r\n" + secilenler, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void OlayEkle(string olay)
         {
-            lstOlaylar.Items.Add(DateTime.Now.ToShortTimeString() + " - " + olay);
+            lst_Olaylar.Items.Add(DateTime.Now.ToShortTimeString() + " - " + olay);
         }
 
         private void SensorDurumu(string yazi, Color zemin, Color renk)
         {
-            lblSensorDurum.Text = yazi;
-            lblSensorDurum.BackColor = zemin;
-            lblSensorDurum.ForeColor = renk;
+            lbl_SensorDurum.Text = yazi;
+            lbl_SensorDurum.BackColor = zemin;
+            lbl_SensorDurum.ForeColor = renk;
         }
 
-        private void btnSensorKontrol_Click(object sender, EventArgs e)
+        private void btn_SensorKontrol_Click(object sender, EventArgs e)
         {
-            if (cboOda.SelectedIndex == -1)
+            if (cmb_Oda.SelectedIndex == -1)
             {
                 Veri.Uyar("Önce bir oda seçin.");
                 return;
@@ -126,9 +94,8 @@ namespace DeskFlow
             int bosDakika;
             try
             {
-                // harf girilirse Convert hata fırlatır, program çökmesin diye yakalıyoruz
-                kisi = Convert.ToInt32(txtAlgilananKisi.Text);
-                bosDakika = Convert.ToInt32(txtBosDakika.Text);
+                kisi = Convert.ToInt32(txtb_AlgilananKisi.Text);
+                bosDakika = Convert.ToInt32(txtb_BosDakika.Text);
             }
             catch (FormatException)
             {
@@ -146,58 +113,56 @@ namespace DeskFlow
                 return;
             }
 
-            bool bosaltilmali = kisi == 0 && bosDakika >= 15;
-
-            if (bosaltilmali)
+            if (kisi == 0 && bosDakika >= 15)
             {
-                SensorDurumu("Oda boş, rezervasyon iptal edildi", Tema.Kirmizi, Color.White);
+                SensorDurumu("Oda boş, rezervasyon iptal edildi", Color.Firebrick, Color.White);
+                btn_OdayiSerbestBirak.Visible = true;
             }
             else if (kisi == 0)
             {
-                SensorDurumu("Oda boş, kullanıcı bekleniyor", Tema.Turuncu, Color.White);
+                SensorDurumu("Oda boş, kullanıcı bekleniyor", Color.DarkOrange, Color.White);
+                btn_OdayiSerbestBirak.Visible = false;
             }
             else
             {
-                SensorDurumu("Oda kullanımda", Tema.Yesil, Color.White);
+                SensorDurumu("Oda kullanımda", Color.ForestGreen, Color.White);
+                btn_OdayiSerbestBirak.Visible = false;
             }
-
-            btnOdayiSerbestBirak.Visible = bosaltilmali;
-            OlayEkle(cboOda.Text + ": " + lblSensorDurum.Text);
+            OlayEkle(cmb_Oda.Text + ": " + lbl_SensorDurum.Text);
         }
 
-        private void btnOdayiSerbestBirak_Click(object sender, EventArgs e)
+        private void btn_OdayiSerbestBirak_Click(object sender, EventArgs e)
         {
-            OlayEkle(cboOda.Text + " boşaltıldı.");
-            MessageBox.Show(cboOda.Text + " tekrar rezervasyona açıldı.");
+            OlayEkle(cmb_Oda.Text + " boşaltıldı.");
+            MessageBox.Show(cmb_Oda.Text + " tekrar rezervasyona açıldı.");
 
-            btnOdayiSerbestBirak.Visible = false;
+            btn_OdayiSerbestBirak.Visible = false;
             SensorDurumu("Bekleniyor", Color.WhiteSmoke, Color.Black);
         }
 
-        private void btnOtomatikSensor_Click(object sender, EventArgs e)
+        private void btn_OtomatikSensor_Click(object sender, EventArgs e)
         {
-            if (tmrSensor.Enabled)
+            if (tmr_Sensor.Enabled)
             {
-                tmrSensor.Stop();
-                btnOtomatikSensor.Text = "Otomatik Sensör: KAPALI";
+                tmr_Sensor.Stop();
+                btn_OtomatikSensor.Text = "Otomatik Sensör: KAPALI";
                 OlayEkle("Otomatik sensör durduruldu.");
             }
             else
             {
-                if (cboOda.SelectedIndex == -1)
+                if (cmb_Oda.SelectedIndex == -1)
                 {
-                    cboOda.SelectedIndex = 0;
+                    cmb_Oda.SelectedIndex = 0;
                 }
                 bosSure = 0;
-                tmrSensor.Start();
-                btnOtomatikSensor.Text = "Otomatik Sensör: AÇIK";
+                tmr_Sensor.Start();
+                btn_OtomatikSensor.Text = "Otomatik Sensör: AÇIK";
                 OlayEkle("Otomatik sensör başladı.");
             }
         }
 
-        private void tmrSensor_Tick(object sender, EventArgs e)
+        private void tmr_Sensor_Tick(object sender, EventArgs e)
         {
-            // oda boşaldıysa büyük ihtimalle boş kalsın, yoksa rastgele 0-3 kişi
             int kisi;
             if (bosSure > 0 && rnd.Next(0, 10) < 8)
             {
@@ -217,36 +182,20 @@ namespace DeskFlow
                 bosSure = 0;
             }
 
-            txtAlgilananKisi.Text = kisi.ToString();
-            txtBosDakika.Text = bosSure.ToString();
-            btnSensorKontrol_Click(sender, e);
+            txtb_AlgilananKisi.Text = kisi.ToString();
+            txtb_BosDakika.Text = bosSure.ToString();
+            btn_SensorKontrol_Click(sender, e);
 
-            // oda boşaltılacaksa sensörü durdur, kullanıcı "Odayı Boşalt" desin
-            if (btnOdayiSerbestBirak.Visible)
+            if (btn_OdayiSerbestBirak.Visible)
             {
-                tmrSensor.Stop();
-                btnOtomatikSensor.Text = "Otomatik Sensör: KAPALI";
+                tmr_Sensor.Stop();
+                btn_OtomatikSensor.Text = "Otomatik Sensör: KAPALI";
             }
         }
 
-        private void btnAnaMenu_Click(object sender, EventArgs e)
+        private void btn_AnaMenu_Click(object sender, EventArgs e)
         {
             Close();
-        }
-
-        private void pnlUyelik_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void lstOlaylar_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pnlUstBar_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

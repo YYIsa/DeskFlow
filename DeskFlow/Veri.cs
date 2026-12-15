@@ -1,46 +1,52 @@
+﻿using System;
 using System.Data;
-using System.IO;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace DeskFlow
 {
-    internal static class Veri
+    public static class Veri
     {
-        public static string[] AlanTurleri =
-        {
-            "Sessiz Bölge Masası (1 kişi)",
-            "Açık Alan Masası (1 kişi)",
-            "Toplantı Odası (en fazla 8 kişi)",
-            "Podcast Odası (en fazla 3 kişi)"
-        };
-
-        public static string[] BaslangicSaatleri =
-        {
-            "08:00", "09:00", "10:00", "11:00", "12:00", "13:00",
-            "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"
-        };
-
-        public static string[] Odalar =
-        {
-            "Toplantı Odası - Mavi",
-            "Toplantı Odası - Lacivert",
-            "Podcast Odası - Stüdyo 1",
-            "Sessiz Bölge - Masa 12"
-        };
-
-        public static string[] Roller = { "Standart Üye", "Pro Üye", "Kurumsal Üye", "Ofis Yöneticisi" };
-
-        public static string[] ArizaTurleri = { "Elektrik", "İnternet / Wi-Fi", "Klima / Isıtma", "Mobilya", "Temizlik", "Diğer" };
-
         public static Kullanici Aktif = null;
 
-        static string kullaniciDosyasi = Path.Combine(Application.StartupPath, "kullanicilar.xml");
-        static string bildirimDosyasi = Path.Combine(Application.StartupPath, "bildirimler.xml");
+        public static string BaglantiCumlesi = "Server=localhost;Database=deskflow;Uid=deskflow;Pwd=DfEOXvYn853Rd6LO9;CharSet=utf8mb4;";
+
+        public static string[] AlanTurleri = Liste("SELECT GROUP_CONCAT(tur_adi ORDER BY alan_turu_id SEPARATOR '|') FROM deskflow_db.alan_turleri");
+        public static string[] AlanKapasiteleri = Liste("SELECT GROUP_CONCAT(kapasite ORDER BY alan_turu_id SEPARATOR '|') FROM deskflow_db.alan_turleri");
+        public static string[] AlanSeviyeleri = Liste("SELECT GROUP_CONCAT(p.seviye ORDER BY t.alan_turu_id SEPARATOR '|') FROM deskflow_db.alan_turleri t "
+                                                    + "JOIN deskflow_db.pozisyonlar p ON p.pozisyon_id = t.min_pozisyon_id");
+        public static string[] Odalar = Liste("SELECT GROUP_CONCAT(alan_adi ORDER BY alan_id SEPARATOR '|') FROM deskflow_db.alanlar WHERE aktif_mi = TRUE");
+        public static string[] Roller = Liste("SELECT GROUP_CONCAT(pozisyon_adi ORDER BY seviye SEPARATOR '|') FROM deskflow_db.pozisyonlar");
 
         public static DataTable Kullanicilar = KullaniciTablosu();
 
         public static DataTable Bildirimler = BildirimTablosu();
         public static int BildirimNo = SonBildirimNo();
+
+        static string[] Liste(string sorgu)
+        {
+            MySqlConnection baglanti = new MySqlConnection(BaglantiCumlesi);
+            MySqlCommand komut = new MySqlCommand(sorgu, baglanti);
+            try
+            {
+                baglanti.Open();
+                object sonuc = komut.ExecuteScalar();
+                if (sonuc == null || sonuc == DBNull.Value)
+                {
+                    return new string[0];
+                }
+                return sonuc.ToString().Split('|');
+            }
+            catch (MySqlException ex)
+            {
+                Uyar("deskflow_db okunamadı. Önce DeskFlow_VeriTabani.sql çalıştırılmalı.\r\n\r\n" + ex.Message);
+                return new string[0];
+            }
+            finally
+            {
+                baglanti.Close();
+            }
+        }
 
         static DataTable KullaniciTablosu()
         {
@@ -51,16 +57,7 @@ namespace DeskFlow
             tablo.Columns.Add("Rol");
             tablo.PrimaryKey = new DataColumn[] { tablo.Columns["Eposta"] };
 
-            if (File.Exists(kullaniciDosyasi))
-            {
-                tablo.ReadXml(kullaniciDosyasi);
-                return tablo;
-            }
-
-            tablo.Rows.Add("Ayşe Demir", "admin@deskflow.com", "admin", "Ofis Yöneticisi");
-            tablo.Rows.Add("Mehmet Kaya", "uye@deskflow.com", "1234", "Standart Üye");
-            tablo.Rows.Add("Zeynep Arslan", "zeynep@deskflow.com", "1111", "Pro Üye");
-            tablo.Rows.Add("Can Yılmaz", "can@deskflow.com", "2222", "Kurumsal Üye");
+            Doldur(tablo, "SELECT AdSoyad, Eposta, Sifre, Rol FROM kullanicilar");
             return tablo;
         }
 
@@ -68,35 +65,70 @@ namespace DeskFlow
         {
             DataTable tablo = new DataTable("Bildirimler");
             tablo.Columns.Add("No", typeof(int));
-            tablo.Columns.Add("Tarih");
+            tablo.Columns.Add("Tarih", typeof(DateTime));
             tablo.Columns.Add("Gonderen");
             tablo.Columns.Add("Konum");
             tablo.Columns.Add("Tur");
             tablo.Columns.Add("Oncelik");
             tablo.Columns.Add("Aciklama");
             tablo.Columns.Add("Durum");
-            tablo.Columns.Add("Ozet", typeof(string), "'#' + No + ' [' + Oncelik + '] ' + Konum + ' - ' + Tur + ' | ' + Durum");
             tablo.PrimaryKey = new DataColumn[] { tablo.Columns["No"] };
 
-            if (File.Exists(bildirimDosyasi))
-            {
-                tablo.ReadXml(bildirimDosyasi);
-                return tablo;
-            }
-
-            tablo.Rows.Add(1, "12.12.2026 10:15", "uye@deskflow.com", "Toplantı Odası - Mavi", "Klima / Isıtma", "Orta",
-                "Klima çalışmıyor, oda çok sıcak. Toplantı sırasında kapıyı açık tutmak zorunda kaldık.", "Açık");
-            tablo.Rows.Add(2, "13.12.2026 14:40", "zeynep@deskflow.com", "Sessiz Bölge - Masa 12", "Mobilya", "Düşük",
-                "Sandalyenin yükseklik ayarı bozuk, sürekli aşağı iniyor.", "Çözüldü");
+            Doldur(tablo, "SELECT No, Tarih, Gonderen, Konum, Tur, Oncelik, Aciklama, Durum FROM bildirimler ORDER BY No");
             return tablo;
+        }
+
+        static void Doldur(DataTable tablo, string sorgu)
+        {
+            try
+            {
+                MySqlDataAdapter adaptor = new MySqlDataAdapter(sorgu, BaglantiCumlesi);
+                tablo.Clear();
+                adaptor.Fill(tablo);
+            }
+            catch (MySqlException ex)
+            {
+                Uyar("Veritabanına bağlanılamadı. MySQL çalışıyor mu?\r\n\r\n" + ex.Message);
+            }
+        }
+
+        public static void KullanicilariYenile()
+        {
+            Doldur(Kullanicilar, "SELECT AdSoyad, Eposta, Sifre, Rol FROM kullanicilar");
+        }
+
+        public static void BildirimleriYenile()
+        {
+            Doldur(Bildirimler, "SELECT No, Tarih, Gonderen, Konum, Tur, Oncelik, Aciklama, Durum FROM bildirimler ORDER BY No");
+        }
+
+        public static bool Calistir(MySqlCommand komut)
+        {
+            MySqlConnection baglanti = new MySqlConnection(BaglantiCumlesi);
+            komut.Connection = baglanti;
+            try
+            {
+                baglanti.Open();
+                komut.ExecuteNonQuery();
+                return true;
+            }
+            catch (MySqlException ex)
+            {
+                Uyar("Veritabanı hatası:\r\n" + ex.Message);
+                return false;
+            }
+            finally
+            {
+                baglanti.Close();
+            }
         }
 
         static int SonBildirimNo()
         {
             int enBuyuk = 0;
-            foreach (DataRow satir in Bildirimler.Rows)
+            for (int i = 0; i < Bildirimler.Rows.Count; i++)
             {
-                int no = (int)satir["No"];
+                int no = Convert.ToInt32(Bildirimler.Rows[i]["No"]);
                 if (no > enBuyuk)
                 {
                     enBuyuk = no;
@@ -105,15 +137,19 @@ namespace DeskFlow
             return enBuyuk;
         }
 
-        public static void Kaydet()
-        {
-            Kullanicilar.WriteXml(kullaniciDosyasi);
-            Bildirimler.WriteXml(bildirimDosyasi);
-        }
-
         public static int AcikBildirimSayisi()
         {
-            return Bildirimler.Select("Durum = 'Açık'").Length;
+            int sayac = 0;
+            int i = 0;
+            while (i < Bildirimler.Rows.Count)
+            {
+                if (Bildirimler.Rows[i]["Durum"].ToString() == "Açık")
+                {
+                    sayac++;
+                }
+                i++;
+            }
+            return sayac;
         }
 
         public static void Uyar(string mesaj)

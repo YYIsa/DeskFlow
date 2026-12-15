@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace DeskFlow
 {
@@ -8,11 +9,6 @@ namespace DeskFlow
     {
         int rezervasyonSayisi = 0;
         int doluoda = 0;
-        double toplamTutar = 0;
-        double ucret = 0;
-        string paket = "Saatlik";
-        readonly int[] saatlikUcretler = { 50, 40, 150, 120 };
-        readonly int[] kapasiteler = { 1, 1, 8, 3 };
 
         public frmRezervasyon()
         {
@@ -21,93 +17,185 @@ namespace DeskFlow
 
         private void frmRezervasyon_Load(object sender, EventArgs e)
         {
-            ButonRenkleri.Boya(this);
-            TabloAyari.Uygula(dgvRezervasyonlar);
+            cmb_AlanTuru.Items.AddRange(Veri.AlanTurleri);
+            lbl_Kullanici.Text = Veri.Aktif.AdSoyad + " (" + Veri.Aktif.RolAdi + ")";
+            dtp_Tarih.MinDate = DateTime.Today;
+            lbl_Pozisyon.Text = Veri.Aktif.RolAdi;
+            YetkiBilgisiYaz();
 
-            cboAlanTuru.Items.AddRange(Veri.AlanTurleri);
-            cboSaat.Items.AddRange(Veri.BaslangicSaatleri);
-            lblKullanici.Text = Veri.Aktif.AdSoyad + " (" + Veri.Aktif.RolAdi + ")";
-            dtpTarih.MinDate = DateTime.Today;
+            RezervasyonlariYukle();
 
-            dgvRezervasyonlar.Rows.Add("15.12.2026", "10:00", "Toplantı Odası (en fazla 8 kişi)", "6", "Saatlik", "900,00 TL", "Onaylandı");
-            dgvRezervasyonlar.Rows.Add("16.12.2026", "09:00", "Sessiz Bölge Masası (1 kişi)", "1", "Günlük", "320,00 TL", "Onaylandı");
-            dgvRezervasyonlar.ClearSelection();
-            rezervasyonSayisi = 2;
-            doluoda = 1;
-            toplamTutar = 1220;
+            if (Veri.Aktif.YonetimPaneliGirebilir)
+            {
+                btn_Iptal.Visible = true;
+            }
+            else
+            {
+                btn_Iptal.Visible = false;
+            }
+        }
+
+        private void RezervasyonlariYukle()
+        {
+            dgv_Rezervasyonlar.Rows.Clear();
+            rezervasyonSayisi = 0;
+            doluoda = 0;
+
+            MySqlConnection baglanti = new MySqlConnection(Veri.BaglantiCumlesi);
+            MySqlCommand komut = new MySqlCommand("SELECT r.*, k.AdSoyad FROM rezervasyonlar r "
+                                                + "LEFT JOIN kullanicilar k ON k.Eposta = r.Eposta ORDER BY r.Tarih, r.Saat", baglanti);
+            try
+            {
+                baglanti.Open();
+                MySqlDataReader okuyucu = komut.ExecuteReader();
+                while (okuyucu.Read())
+                {
+                    string alan = okuyucu["Alan"].ToString();
+                    string durum = okuyucu["Durum"].ToString();
+                    string tarih = Convert.ToDateTime(okuyucu["Tarih"]).ToShortDateString();
+
+                    string calisan = okuyucu["AdSoyad"].ToString();
+                    if (calisan == "")
+                    {
+                        calisan = okuyucu["Eposta"].ToString();
+                    }
+
+                    dgv_Rezervasyonlar.Rows.Add(tarih, okuyucu["Saat"], alan, okuyucu["Kisi"], okuyucu["Sure"] + " saat",
+                        calisan, durum, okuyucu["No"]);
+
+                    if (durum != "İptal")
+                    {
+                        rezervasyonSayisi++;
+                        if (alan.StartsWith("Toplantı") || alan.StartsWith("Podcast"))
+                        {
+                            doluoda++;
+                        }
+                    }
+                }
+                okuyucu.Close();
+            }
+            catch (MySqlException ex)
+            {
+                Veri.Uyar("Rezervasyonlar okunamadı:\r\n" + ex.Message);
+            }
+            finally
+            {
+                baglanti.Close();
+            }
+
+            dgv_Rezervasyonlar.ClearSelection();
             SayilariYaz();
-
-            btnIptal.Visible = Veri.Aktif.YonetimPaneliGirebilir;
         }
 
         private void SayilariYaz()
         {
-            lblRezSayisi.Text = rezervasyonSayisi.ToString();
-            lblDoluluk.Text = "%" + (rezervasyonSayisi * 100 / 12);
-            lblBosOda.Text = (4 - doluoda).ToString();
-            lblToplamTutar.Text = toplamTutar + " TL";
+            lbl_RezSayisi.Text = rezervasyonSayisi.ToString();
+            lbl_Doluluk.Text = "%" + (rezervasyonSayisi * 100 / 12);
+            lbl_BosOda.Text = (4 - doluoda).ToString();
         }
 
         private void DurumYaz(string yazi, Color zemin, Color renk)
         {
-            lblDurum.Text = yazi;
-            lblDurum.BackColor = zemin;
-            lblDurum.ForeColor = renk;
+            lbl_Durum.Text = yazi;
+            lbl_Durum.BackColor = zemin;
+            lbl_Durum.ForeColor = renk;
+        }
+
+        private void YetkiBilgisiYaz()
+        {
+            string yetki = Veri.Aktif.HizmetAciklamasi() + "\r\n\r\n";
+            if (Veri.Aktif.PodcastOdasiKullanabilir)
+            {
+                yetki += "Podcast / prodüksiyon odasını ayırabilirsiniz.";
+            }
+            else
+            {
+                yetki += "Podcast / prodüksiyon odası Kıdemli Çalışan ve üstüne açıktır.";
+            }
+            yetki += "\r\nSeçtiğiniz saat boşsa rezervasyon hemen yapılır.";
+            lbl_YetkiBilgi.Text = yetki;
         }
 
         private void Girdi_Degisti(object sender, EventArgs e)
         {
-            btnRezervasyonYap.Enabled = false;
-            DurumYaz("Hesaplanmadı", Color.WhiteSmoke, Color.Black);
+            lbl_Sonuc.Text = "-";
+            DurumYaz("Kontrol edilmedi", Color.WhiteSmoke, Color.Black);
         }
 
-        private void cboAlanTuru_SelectedIndexChanged(object sender, EventArgs e)
+        private void cmb_AlanTuru_SelectedIndexChanged(object sender, EventArgs e)
         {
-            bool masa = cboAlanTuru.SelectedIndex <= 1;
-            if (masa)
+            if (cmb_AlanTuru.SelectedIndex == -1)
             {
-                txtKisiSayisi.Text = "1";
+                return;
+            }
+
+            if (Veri.AlanKapasiteleri[cmb_AlanTuru.SelectedIndex] == "1")
+            {
+                txtb_KisiSayisi.Text = "1";
+                txtb_KisiSayisi.Enabled = false;
             }
             else
             {
-                txtKisiSayisi.Text = "";
+                txtb_KisiSayisi.Text = "";
+                txtb_KisiSayisi.Enabled = true;
             }
-            txtKisiSayisi.Enabled = !masa;
+
+            int gereken = Convert.ToInt32(Veri.AlanSeviyeleri[cmb_AlanTuru.SelectedIndex]);
+            if (Veri.Aktif.Seviye < gereken)
+            {
+                lbl_DurumCubugu.Text = cmb_AlanTuru.Text + " pozisyonunuza kapalı (" + Veri.Roller[gereken - 1] + " ve üstü).";
+            }
+            else
+            {
+                lbl_DurumCubugu.Text = "Sistem hazır.";
+            }
 
             Girdi_Degisti(sender, e);
         }
 
-        private void Paket_CheckedChanged(object sender, EventArgs e)
+        private bool SaatBosMu(int baslangic, int bitis)
         {
-            if (rdbSaatlik.Checked)
+            MySqlConnection baglanti = new MySqlConnection(Veri.BaglantiCumlesi);
+            MySqlCommand komut = new MySqlCommand("SELECT COUNT(*) FROM rezervasyonlar "
+                                                + "WHERE Tarih = @tarih AND Alan = @alan AND Durum <> 'İptal' "
+                                                + "AND CAST(LEFT(Saat, 2) AS UNSIGNED) < @bitis "
+                                                + "AND CAST(LEFT(Saat, 2) AS UNSIGNED) + Sure > @baslangic", baglanti);
+            komut.Parameters.AddWithValue("@tarih", dtp_Tarih.Value.Date);
+            komut.Parameters.AddWithValue("@alan", cmb_AlanTuru.Text);
+            komut.Parameters.AddWithValue("@baslangic", baslangic);
+            komut.Parameters.AddWithValue("@bitis", bitis);
+            try
             {
-                paket = "Saatlik";
-                txtSure.Text = "";
+                baglanti.Open();
+                int cakisan = Convert.ToInt32(komut.ExecuteScalar());
+                return cakisan == 0;
             }
-            else if (rdbGunluk.Checked)
+            catch (MySqlException ex)
             {
-                paket = "Günlük";
-                txtSure.Text = "8";
+                Veri.Uyar("Uygunluk kontrol edilemedi:\r\n" + ex.Message);
+                return false;
             }
-            else if (rdbAylik.Checked)
+            finally
             {
-                paket = "Aylık";
-                txtSure.Text = "160";
+                baglanti.Close();
             }
-            txtSure.Enabled = rdbSaatlik.Checked;
         }
 
-        private void chkKurumsalFatura_CheckedChanged(object sender, EventArgs e)
+        private void btn_KontrolEt_Click(object sender, EventArgs e)
         {
-            lblVergiNo.Visible = chkKurumsalFatura.Checked;
-            txtVergiNo.Visible = chkKurumsalFatura.Checked;
-        }
-
-        private void btnHesapla_Click(object sender, EventArgs e)
-        {
-            if (cboAlanTuru.SelectedIndex == -1 || cboSaat.SelectedIndex == -1)
+            if (cmb_AlanTuru.SelectedIndex == -1 || cmb_Saat.SelectedIndex == -1)
             {
                 Veri.Uyar("Alan türü ve saat seçin.");
+                return;
+            }
+
+            int secilen = cmb_AlanTuru.SelectedIndex;
+            int gerekenSeviye = Convert.ToInt32(Veri.AlanSeviyeleri[secilen]);
+            if (Veri.Aktif.Seviye < gerekenSeviye)
+            {
+                MessageBox.Show(cmb_AlanTuru.Text + " sadece " + Veri.Roller[gerekenSeviye - 1] + " ve üstü pozisyonlar içindir.\r\n"
+                              + "Pozisyonunuz: " + Veri.Aktif.RolAdi, "Yetki Yok", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                DurumYaz("Yetki yok", Color.Firebrick, Color.White);
                 return;
             }
 
@@ -115,9 +203,8 @@ namespace DeskFlow
             int kisi;
             try
             {
-                // harf girilirse Convert hata fırlatır, program çökmesin diye yakalıyoruz
-                sure = Convert.ToInt32(txtSure.Text);
-                kisi = Convert.ToInt32(txtKisiSayisi.Text);
+                sure = Convert.ToInt32(txtb_Sure.Text);
+                kisi = Convert.ToInt32(txtb_KisiSayisi.Text);
             }
             catch (FormatException)
             {
@@ -135,95 +222,86 @@ namespace DeskFlow
                 return;
             }
 
-            int secilen = cboAlanTuru.SelectedIndex;
-            if (kisi > kapasiteler[secilen])
+            int kapasite = Convert.ToInt32(Veri.AlanKapasiteleri[secilen]);
+            if (kisi > kapasite)
             {
-                Veri.Uyar("Bu alan en fazla " + kapasiteler[secilen] + " kişilik.");
-                DurumYaz("Dolu", Tema.Kirmizi, Color.White);
+                Veri.Uyar("Bu alan en fazla " + kapasite + " kişilik.");
+                DurumYaz("Kapasite aşıldı", Color.Firebrick, Color.White);
                 return;
             }
 
-            if (CakismaVarMi())
+            int baslangic = Convert.ToInt32(cmb_Saat.Text.Substring(0, 2));
+            int bitis = baslangic + sure;
+            if (bitis > 20)
             {
-                Veri.Uyar("Bu alan " + dtpTarih.Value.ToShortDateString() + " " + cboSaat.Text + " için zaten rezerve edilmiş.");
-                DurumYaz("Dolu", Tema.Kirmizi, Color.White);
+                Veri.Uyar("Ofis 20:00'de kapanıyor. Süreyi kısaltın.");
                 return;
             }
 
-            if (chkKurumsalFatura.Checked && txtVergiNo.Text.Length != 10)
+            lbl_Sonuc.Text = cmb_Saat.Text + " - " + bitis + ":00";
+
+            if (!SaatBosMu(baslangic, bitis))
             {
-                Veri.Uyar("Vergi numarası 10 haneli olmalı.");
+                Veri.Uyar("Bu alan " + dtp_Tarih.Value.ToShortDateString() + " " + lbl_Sonuc.Text + " arasında dolu. Başka bir saat seçin.");
+                DurumYaz("Dolu", Color.Firebrick, Color.White);
+                lbl_DurumCubugu.Text = "Seçilen saat dolu.";
                 return;
             }
 
-            ucret = saatlikUcretler[secilen] * sure;
-            if (rdbGunluk.Checked)
+            MySqlCommand komut = new MySqlCommand("INSERT INTO rezervasyonlar (Eposta, Tarih, Saat, Sure, Alan, Kisi, Durum) "
+                                                + "VALUES (@eposta, @tarih, @saat, @sure, @alan, @kisi, 'Onaylandı')");
+            komut.Parameters.AddWithValue("@eposta", Veri.Aktif.Eposta);
+            komut.Parameters.AddWithValue("@tarih", dtp_Tarih.Value.Date);
+            komut.Parameters.AddWithValue("@saat", cmb_Saat.Text);
+            komut.Parameters.AddWithValue("@sure", sure);
+            komut.Parameters.AddWithValue("@alan", cmb_AlanTuru.Text);
+            komut.Parameters.AddWithValue("@kisi", kisi);
+            if (!Veri.Calistir(komut))
             {
-                ucret *= 0.80;
+                return;
             }
-            if (rdbAylik.Checked)
+
+            RezervasyonlariYukle();
+            DurumYaz("Boş - Ayrıldı", Color.ForestGreen, Color.White);
+            lbl_DurumCubugu.Text = "Saat boştu, rezervasyon yapıldı.";
+            MessageBox.Show("Saat boş, rezervasyonunuz yapıldı.\r\n" + cmb_AlanTuru.Text + "\r\n"
+                          + dtp_Tarih.Value.ToShortDateString() + " " + lbl_Sonuc.Text, "Rezervasyon", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void dgv_Rezervasyonlar_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (dgv_Rezervasyonlar.Columns[e.ColumnIndex].Name != "col_Durum" || e.Value == null)
             {
-                ucret *= 0.60;
+                return;
             }
-            ucret *= 1 - Veri.Aktif.RezervasyonIndirimi;
 
-            lblUcret.Text = ucret.ToString("0.00") + " TL";
-            DurumYaz("Uygun", Tema.Yesil, Color.White);
-            btnRezervasyonYap.Enabled = true;
-
-            lblDurumCubugu.Text = "Ücret hesaplandı.";
-            if (Veri.Aktif.RezervasyonIndirimi > 0)
+            if (e.Value.ToString() == "Onaylandı")
             {
-                lblDurumCubugu.Text += " Üyelik indirimi: %" + (Veri.Aktif.RezervasyonIndirimi * 100);
+                e.CellStyle.ForeColor = Color.ForestGreen;
+            }
+            else if (e.Value.ToString() == "İptal")
+            {
+                e.CellStyle.ForeColor = Color.Firebrick;
             }
         }
 
-        private bool CakismaVarMi()
+        private void dgv_Rezervasyonlar_SelectionChanged(object sender, EventArgs e)
         {
-            string tarih = dtpTarih.Value.ToShortDateString();
-
-            // aynı gün, aynı saat, aynı alan ve iptal edilmemişse çakışma var
-            foreach (DataGridViewRow satir in dgvRezervasyonlar.Rows)
+            if (dgv_Rezervasyonlar.SelectedRows.Count > 0)
             {
-                if (satir.Cells["colTarih"].Value.ToString() == tarih
-                    && satir.Cells["colSaat"].Value.ToString() == cboSaat.Text
-                    && satir.Cells["colAlan"].Value.ToString() == cboAlanTuru.Text
-                    && satir.Cells["colDurum"].Value.ToString() != "İptal")
-                {
-                    return true;
-                }
+                btn_Iptal.Enabled = true;
             }
-            return false;
-        }
-
-        private void btnRezervasyonYap_Click(object sender, EventArgs e)
-        {
-            dgvRezervasyonlar.Rows.Add(dtpTarih.Value.ToShortDateString(), cboSaat.Text, cboAlanTuru.Text,
-                txtKisiSayisi.Text, paket, ucret.ToString("0.00") + " TL", "Onaylandı");
-
-            rezervasyonSayisi++;
-            toplamTutar += ucret;
-            if (cboAlanTuru.SelectedIndex >= 2)
+            else
             {
-                doluoda++;
+                btn_Iptal.Enabled = false;
             }
-            SayilariYaz();
-
-            MessageBox.Show("Rezervasyon kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            btnRezervasyonYap.Enabled = false;
-            lblDurumCubugu.Text = "Rezervasyon eklendi.";
         }
 
-        private void dgvRezervasyonlar_SelectionChanged(object sender, EventArgs e)
+        private void btn_Iptal_Click(object sender, EventArgs e)
         {
-            btnIptal.Enabled = dgvRezervasyonlar.SelectedRows.Count > 0;
-        }
+            DataGridViewRow satir = dgv_Rezervasyonlar.SelectedRows[0];
 
-        private void btnIptal_Click(object sender, EventArgs e)
-        {
-            DataGridViewRow satir = dgvRezervasyonlar.SelectedRows[0];
-
-            if (satir.Cells["colDurum"].Value.ToString() == "İptal")
+            if (satir.Cells["col_Durum"].Value.ToString() == "İptal")
             {
                 MessageBox.Show("Bu rezervasyon zaten iptal edilmiş.");
                 return;
@@ -235,33 +313,20 @@ namespace DeskFlow
                 return;
             }
 
-            satir.Cells["colDurum"].Value = "İptal";
-            toplamTutar -= Convert.ToDouble(satir.Cells["colUcret"].Value.ToString().Replace(" TL", ""));
-            rezervasyonSayisi--;
-
-            string alan = satir.Cells["colAlan"].Value.ToString();
-            if (alan.StartsWith("Toplantı") || alan.StartsWith("Podcast"))
+            MySqlCommand komut = new MySqlCommand("UPDATE rezervasyonlar SET Durum = 'İptal' WHERE No = @no");
+            komut.Parameters.AddWithValue("@no", satir.Cells["col_No"].Value);
+            if (!Veri.Calistir(komut))
             {
-                doluoda--;
+                return;
             }
 
-            SayilariYaz();
-            lblDurumCubugu.Text = "Rezervasyon iptal edildi.";
+            RezervasyonlariYukle();
+            lbl_DurumCubugu.Text = "Rezervasyon iptal edildi.";
         }
 
-        private void btnAnaMenu_Click(object sender, EventArgs e)
+        private void btn_AnaMenu_Click(object sender, EventArgs e)
         {
             Close();
-        }
-
-        private void lblDurum_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dgvRezervasyonlar_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
     }
 }

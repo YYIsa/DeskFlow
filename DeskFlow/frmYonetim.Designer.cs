@@ -17,484 +17,516 @@ namespace DeskFlow
 
         private void InitializeComponent()
         {
-            this.pnlUstBar = new System.Windows.Forms.Panel();
-            this.lblBaslik = new System.Windows.Forms.Label();
-            this.btnAnaMenu = new System.Windows.Forms.Button();
-            this.btnSekmeKullanicilar = new System.Windows.Forms.Button();
-            this.btnSekmeBildirimler = new System.Windows.Forms.Button();
-            this.pnlListe = new System.Windows.Forms.Panel();
-            this.lblListeBaslik = new System.Windows.Forms.Label();
-            this.dgvKullanicilar = new System.Windows.Forms.DataGridView();
-            this.chkSifreleriGoster = new System.Windows.Forms.CheckBox();
-            this.lblToplam = new System.Windows.Forms.Label();
-            this.lblArama = new System.Windows.Forms.Label();
-            this.txtArama = new System.Windows.Forms.TextBox();
-            this.pnlForm = new System.Windows.Forms.Panel();
-            this.lblFormBaslik = new System.Windows.Forms.Label();
-            this.lblAdSoyad = new System.Windows.Forms.Label();
-            this.txtAdSoyad = new System.Windows.Forms.TextBox();
-            this.lblEposta = new System.Windows.Forms.Label();
-            this.txtEposta = new System.Windows.Forms.TextBox();
-            this.lblSifre = new System.Windows.Forms.Label();
-            this.txtSifre = new System.Windows.Forms.TextBox();
-            this.lblRol = new System.Windows.Forms.Label();
-            this.cboRol = new System.Windows.Forms.ComboBox();
-            this.btnKullaniciEkle = new System.Windows.Forms.Button();
-            this.btnGuncelle = new System.Windows.Forms.Button();
-            this.btnKullaniciSil = new System.Windows.Forms.Button();
-            this.btnTemizle = new System.Windows.Forms.Button();
-            this.lblYonetimDurum = new System.Windows.Forms.Label();
-            this.pnlBildirimListe = new System.Windows.Forms.Panel();
-            this.lblBildirimListeBaslik = new System.Windows.Forms.Label();
-            this.lblFiltre = new System.Windows.Forms.Label();
-            this.cboDurumFiltre = new System.Windows.Forms.ComboBox();
-            this.dgvBildirimler = new System.Windows.Forms.DataGridView();
-            this.lblBildirimSayisi = new System.Windows.Forms.Label();
-            this.btnRapor = new System.Windows.Forms.Button();
-            this.pnlBildirimDetay = new System.Windows.Forms.Panel();
-            this.lblDetayBaslik = new System.Windows.Forms.Label();
-            this.txtBildirimDetay = new System.Windows.Forms.TextBox();
-            this.btnCozuldu = new System.Windows.Forms.Button();
-            this.pnlUstBar.SuspendLayout();
-            this.pnlListe.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvKullanicilar)).BeginInit();
-            this.pnlForm.SuspendLayout();
-            this.pnlBildirimListe.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvBildirimler)).BeginInit();
-            this.pnlBildirimDetay.SuspendLayout();
+            this.pnl_UstBar = new System.Windows.Forms.Panel();
+            this.lbl_Baslik = new System.Windows.Forms.Label();
+            this.btn_AnaMenu = new System.Windows.Forms.Button();
+            this.btn_SekmeKullanicilar = new System.Windows.Forms.Button();
+            this.btn_SekmeBildirimler = new System.Windows.Forms.Button();
+            this.pnl_Liste = new System.Windows.Forms.Panel();
+            this.lbl_ListeBaslik = new System.Windows.Forms.Label();
+            this.dgv_Kullanicilar = new System.Windows.Forms.DataGridView();
+            this.AdSoyad = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Eposta = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Sifre = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Rol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.chk_SifreleriGoster = new System.Windows.Forms.CheckBox();
+            this.lbl_Toplam = new System.Windows.Forms.Label();
+            this.lbl_Arama = new System.Windows.Forms.Label();
+            this.txtb_Arama = new System.Windows.Forms.TextBox();
+            this.pnl_Form = new System.Windows.Forms.Panel();
+            this.lbl_FormBaslik = new System.Windows.Forms.Label();
+            this.lbl_AdSoyad = new System.Windows.Forms.Label();
+            this.txtb_AdSoyad = new System.Windows.Forms.TextBox();
+            this.lbl_Eposta = new System.Windows.Forms.Label();
+            this.txtb_Eposta = new System.Windows.Forms.TextBox();
+            this.lbl_Sifre = new System.Windows.Forms.Label();
+            this.txtb_Sifre = new System.Windows.Forms.TextBox();
+            this.lbl_Rol = new System.Windows.Forms.Label();
+            this.cmb_Rol = new System.Windows.Forms.ComboBox();
+            this.btn_KullaniciEkle = new System.Windows.Forms.Button();
+            this.btn_Guncelle = new System.Windows.Forms.Button();
+            this.btn_KullaniciSil = new System.Windows.Forms.Button();
+            this.btn_Temizle = new System.Windows.Forms.Button();
+            this.lbl_YonetimDurum = new System.Windows.Forms.Label();
+            this.pnl_BildirimListe = new System.Windows.Forms.Panel();
+            this.lbl_BildirimListeBaslik = new System.Windows.Forms.Label();
+            this.lbl_Filtre = new System.Windows.Forms.Label();
+            this.cmb_DurumFiltre = new System.Windows.Forms.ComboBox();
+            this.dgv_Bildirimler = new System.Windows.Forms.DataGridView();
+            this.No = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Tarih = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Gonderen = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Konum = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Tur = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Oncelik = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Aciklama = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Durum = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lbl_BildirimSayisi = new System.Windows.Forms.Label();
+            this.btn_Rapor = new System.Windows.Forms.Button();
+            this.pnl_BildirimDetay = new System.Windows.Forms.Panel();
+            this.lbl_DetayBaslik = new System.Windows.Forms.Label();
+            this.txtb_BildirimDetay = new System.Windows.Forms.TextBox();
+            this.btn_Cozuldu = new System.Windows.Forms.Button();
+            this.pnl_UstBar.SuspendLayout();
+            this.pnl_Liste.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv_Kullanicilar)).BeginInit();
+            this.pnl_Form.SuspendLayout();
+            this.pnl_BildirimListe.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv_Bildirimler)).BeginInit();
+            this.pnl_BildirimDetay.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // pnlUstBar
-            // 
-            this.pnlUstBar.BackColor = System.Drawing.Color.SteelBlue;
-            this.pnlUstBar.Controls.Add(this.lblBaslik);
-            this.pnlUstBar.Controls.Add(this.btnAnaMenu);
-            this.pnlUstBar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlUstBar.Location = new System.Drawing.Point(0, 0);
-            this.pnlUstBar.Name = "pnlUstBar";
-            this.pnlUstBar.Size = new System.Drawing.Size(900, 64);
-            this.pnlUstBar.TabIndex = 0;
-            // 
-            // lblBaslik
-            // 
-            this.lblBaslik.AutoSize = true;
-            this.lblBaslik.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblBaslik.ForeColor = System.Drawing.Color.White;
-            this.lblBaslik.Location = new System.Drawing.Point(20, 15);
-            this.lblBaslik.Name = "lblBaslik";
-            this.lblBaslik.Size = new System.Drawing.Size(165, 30);
-            this.lblBaslik.TabIndex = 0;
-            this.lblBaslik.Text = "Yönetim Paneli";
-            // 
-            // btnAnaMenu
-            // 
-            this.btnAnaMenu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnAnaMenu.Location = new System.Drawing.Point(736, 14);
-            this.btnAnaMenu.Name = "btnAnaMenu";
-            this.btnAnaMenu.Size = new System.Drawing.Size(140, 36);
-            this.btnAnaMenu.TabIndex = 1;
-            this.btnAnaMenu.Text = "← Ana Menü";
-            this.btnAnaMenu.UseVisualStyleBackColor = false;
-            this.btnAnaMenu.Click += new System.EventHandler(this.btnAnaMenu_Click);
-            // 
-            // btnSekmeKullanicilar
-            // 
-            this.btnSekmeKullanicilar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnSekmeKullanicilar.Location = new System.Drawing.Point(24, 80);
-            this.btnSekmeKullanicilar.Name = "btnSekmeKullanicilar";
-            this.btnSekmeKullanicilar.Size = new System.Drawing.Size(180, 34);
-            this.btnSekmeKullanicilar.TabIndex = 1;
-            this.btnSekmeKullanicilar.Text = "Kullanıcılar";
-            this.btnSekmeKullanicilar.UseVisualStyleBackColor = false;
-            this.btnSekmeKullanicilar.Click += new System.EventHandler(this.btnSekmeKullanicilar_Click);
-            // 
-            // btnSekmeBildirimler
-            // 
-            this.btnSekmeBildirimler.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnSekmeBildirimler.Location = new System.Drawing.Point(212, 80);
-            this.btnSekmeBildirimler.Name = "btnSekmeBildirimler";
-            this.btnSekmeBildirimler.Size = new System.Drawing.Size(180, 34);
-            this.btnSekmeBildirimler.TabIndex = 2;
-            this.btnSekmeBildirimler.Text = "Arıza Bildirimleri";
-            this.btnSekmeBildirimler.UseVisualStyleBackColor = false;
-            this.btnSekmeBildirimler.Click += new System.EventHandler(this.btnSekmeBildirimler_Click);
-            // 
-            // pnlListe
-            // 
-            this.pnlListe.BackColor = System.Drawing.Color.White;
-            this.pnlListe.Controls.Add(this.lblListeBaslik);
-            this.pnlListe.Controls.Add(this.dgvKullanicilar);
-            this.pnlListe.Controls.Add(this.chkSifreleriGoster);
-            this.pnlListe.Controls.Add(this.lblToplam);
-            this.pnlListe.Controls.Add(this.lblArama);
-            this.pnlListe.Controls.Add(this.txtArama);
-            this.pnlListe.Location = new System.Drawing.Point(24, 124);
-            this.pnlListe.Name = "pnlListe";
-            this.pnlListe.Size = new System.Drawing.Size(530, 450);
-            this.pnlListe.TabIndex = 3;
-            // 
-            // lblListeBaslik
-            // 
-            this.lblListeBaslik.AutoSize = true;
-            this.lblListeBaslik.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblListeBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblListeBaslik.Location = new System.Drawing.Point(20, 16);
-            this.lblListeBaslik.Name = "lblListeBaslik";
-            this.lblListeBaslik.Size = new System.Drawing.Size(166, 25);
-            this.lblListeBaslik.TabIndex = 0;
-            this.lblListeBaslik.Text = "Kayıtlı Kullanıcılar";
-            // 
-            // dgvKullanicilar
-            // 
-            this.dgvKullanicilar.Location = new System.Drawing.Point(20, 52);
-            this.dgvKullanicilar.Name = "dgvKullanicilar";
-            this.dgvKullanicilar.Size = new System.Drawing.Size(490, 330);
-            this.dgvKullanicilar.TabIndex = 1;
-            this.dgvKullanicilar.SelectionChanged += new System.EventHandler(this.dgvKullanicilar_SelectionChanged);
-            // 
-            // chkSifreleriGoster
-            // 
-            this.chkSifreleriGoster.AutoSize = true;
-            this.chkSifreleriGoster.Location = new System.Drawing.Point(20, 400);
-            this.chkSifreleriGoster.Name = "chkSifreleriGoster";
-            this.chkSifreleriGoster.Size = new System.Drawing.Size(101, 19);
-            this.chkSifreleriGoster.TabIndex = 2;
-            this.chkSifreleriGoster.Text = "Şifreleri göster";
-            this.chkSifreleriGoster.UseVisualStyleBackColor = true;
-            this.chkSifreleriGoster.CheckedChanged += new System.EventHandler(this.chkSifreleriGoster_CheckedChanged);
-            // 
-            // lblToplam
-            // 
-            this.lblToplam.AutoSize = true;
-            this.lblToplam.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblToplam.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblToplam.Location = new System.Drawing.Point(200, 401);
-            this.lblToplam.Name = "lblToplam";
-            this.lblToplam.Size = new System.Drawing.Size(125, 17);
-            this.lblToplam.TabIndex = 3;
-            this.lblToplam.Text = "Toplam: 0 kullanıcı";
-            // 
-            // lblArama
-            // 
-            this.lblArama.AutoSize = true;
-            this.lblArama.Location = new System.Drawing.Point(276, 22);
-            this.lblArama.Name = "lblArama";
-            this.lblArama.Size = new System.Drawing.Size(28, 15);
-            this.lblArama.TabIndex = 4;
-            this.lblArama.Text = "Ara:";
-            // 
-            // txtArama
-            // 
-            this.txtArama.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtArama.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.txtArama.Location = new System.Drawing.Point(310, 17);
-            this.txtArama.Name = "txtArama";
-            this.txtArama.Size = new System.Drawing.Size(200, 26);
-            this.txtArama.TabIndex = 5;
-            // 
-            // pnlForm
-            // 
-            this.pnlForm.BackColor = System.Drawing.Color.White;
-            this.pnlForm.Controls.Add(this.lblFormBaslik);
-            this.pnlForm.Controls.Add(this.lblAdSoyad);
-            this.pnlForm.Controls.Add(this.txtAdSoyad);
-            this.pnlForm.Controls.Add(this.lblEposta);
-            this.pnlForm.Controls.Add(this.txtEposta);
-            this.pnlForm.Controls.Add(this.lblSifre);
-            this.pnlForm.Controls.Add(this.txtSifre);
-            this.pnlForm.Controls.Add(this.lblRol);
-            this.pnlForm.Controls.Add(this.cboRol);
-            this.pnlForm.Controls.Add(this.btnKullaniciEkle);
-            this.pnlForm.Controls.Add(this.btnGuncelle);
-            this.pnlForm.Controls.Add(this.btnKullaniciSil);
-            this.pnlForm.Controls.Add(this.btnTemizle);
-            this.pnlForm.Controls.Add(this.lblYonetimDurum);
-            this.pnlForm.Location = new System.Drawing.Point(574, 124);
-            this.pnlForm.Name = "pnlForm";
-            this.pnlForm.Size = new System.Drawing.Size(302, 450);
-            this.pnlForm.TabIndex = 4;
-            // 
-            // lblFormBaslik
-            // 
-            this.lblFormBaslik.AutoSize = true;
-            this.lblFormBaslik.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblFormBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblFormBaslik.Location = new System.Drawing.Point(20, 16);
-            this.lblFormBaslik.Name = "lblFormBaslik";
-            this.lblFormBaslik.Size = new System.Drawing.Size(155, 25);
-            this.lblFormBaslik.TabIndex = 0;
-            this.lblFormBaslik.Text = "Kullanıcı Bilgileri";
-            // 
-            // lblAdSoyad
-            // 
-            this.lblAdSoyad.AutoSize = true;
-            this.lblAdSoyad.Location = new System.Drawing.Point(20, 54);
-            this.lblAdSoyad.Name = "lblAdSoyad";
-            this.lblAdSoyad.Size = new System.Drawing.Size(57, 15);
-            this.lblAdSoyad.TabIndex = 1;
-            this.lblAdSoyad.Text = "Ad Soyad";
-            // 
-            // txtAdSoyad
-            // 
-            this.txtAdSoyad.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtAdSoyad.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.txtAdSoyad.Location = new System.Drawing.Point(20, 74);
-            this.txtAdSoyad.Name = "txtAdSoyad";
-            this.txtAdSoyad.Size = new System.Drawing.Size(262, 26);
-            this.txtAdSoyad.TabIndex = 2;
-            // 
-            // lblEposta
-            // 
-            this.lblEposta.AutoSize = true;
-            this.lblEposta.Location = new System.Drawing.Point(20, 112);
-            this.lblEposta.Name = "lblEposta";
-            this.lblEposta.Size = new System.Drawing.Size(47, 15);
-            this.lblEposta.TabIndex = 3;
-            this.lblEposta.Text = "E-posta";
-            // 
-            // txtEposta
-            // 
-            this.txtEposta.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtEposta.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.txtEposta.Location = new System.Drawing.Point(20, 132);
-            this.txtEposta.Name = "txtEposta";
-            this.txtEposta.Size = new System.Drawing.Size(262, 26);
-            this.txtEposta.TabIndex = 4;
-            // 
-            // lblSifre
-            // 
-            this.lblSifre.AutoSize = true;
-            this.lblSifre.Location = new System.Drawing.Point(20, 170);
-            this.lblSifre.Name = "lblSifre";
-            this.lblSifre.Size = new System.Drawing.Size(30, 15);
-            this.lblSifre.TabIndex = 5;
-            this.lblSifre.Text = "Şifre";
-            // 
-            // txtSifre
-            // 
-            this.txtSifre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtSifre.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.txtSifre.Location = new System.Drawing.Point(20, 190);
-            this.txtSifre.Name = "txtSifre";
-            this.txtSifre.Size = new System.Drawing.Size(262, 26);
-            this.txtSifre.TabIndex = 6;
-            // 
-            // lblRol
-            // 
-            this.lblRol.AutoSize = true;
-            this.lblRol.Location = new System.Drawing.Point(20, 228);
-            this.lblRol.Name = "lblRol";
-            this.lblRol.Size = new System.Drawing.Size(24, 15);
-            this.lblRol.TabIndex = 7;
-            this.lblRol.Text = "Rol";
-            // 
-            // cboRol
-            // 
-            this.cboRol.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboRol.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.cboRol.FormattingEnabled = true;
-            this.cboRol.Location = new System.Drawing.Point(20, 248);
-            this.cboRol.Name = "cboRol";
-            this.cboRol.Size = new System.Drawing.Size(262, 27);
-            this.cboRol.TabIndex = 8;
-            // 
-            // btnKullaniciEkle
-            // 
-            this.btnKullaniciEkle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnKullaniciEkle.Location = new System.Drawing.Point(20, 300);
-            this.btnKullaniciEkle.Name = "btnKullaniciEkle";
-            this.btnKullaniciEkle.Size = new System.Drawing.Size(126, 38);
-            this.btnKullaniciEkle.TabIndex = 9;
-            this.btnKullaniciEkle.Text = "Ekle";
-            this.btnKullaniciEkle.UseVisualStyleBackColor = false;
-            this.btnKullaniciEkle.Click += new System.EventHandler(this.btnKullaniciEkle_Click);
-            // 
-            // btnGuncelle
-            // 
-            this.btnGuncelle.Enabled = false;
-            this.btnGuncelle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnGuncelle.Location = new System.Drawing.Point(156, 300);
-            this.btnGuncelle.Name = "btnGuncelle";
-            this.btnGuncelle.Size = new System.Drawing.Size(126, 38);
-            this.btnGuncelle.TabIndex = 10;
-            this.btnGuncelle.Text = "Güncelle";
-            this.btnGuncelle.UseVisualStyleBackColor = false;
-            this.btnGuncelle.Click += new System.EventHandler(this.btnGuncelle_Click);
-            // 
-            // btnKullaniciSil
-            // 
-            this.btnKullaniciSil.Enabled = false;
-            this.btnKullaniciSil.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnKullaniciSil.Location = new System.Drawing.Point(20, 348);
-            this.btnKullaniciSil.Name = "btnKullaniciSil";
-            this.btnKullaniciSil.Size = new System.Drawing.Size(126, 38);
-            this.btnKullaniciSil.TabIndex = 11;
-            this.btnKullaniciSil.Text = "Sil";
-            this.btnKullaniciSil.UseVisualStyleBackColor = false;
-            this.btnKullaniciSil.Click += new System.EventHandler(this.btnKullaniciSil_Click);
-            // 
-            // btnTemizle
-            // 
-            this.btnTemizle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnTemizle.Location = new System.Drawing.Point(156, 348);
-            this.btnTemizle.Name = "btnTemizle";
-            this.btnTemizle.Size = new System.Drawing.Size(126, 38);
-            this.btnTemizle.TabIndex = 12;
-            this.btnTemizle.Text = "Temizle";
-            this.btnTemizle.UseVisualStyleBackColor = false;
-            this.btnTemizle.Click += new System.EventHandler(this.btnTemizle_Click);
-            // 
-            // lblYonetimDurum
-            // 
-            this.lblYonetimDurum.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.lblYonetimDurum.Location = new System.Drawing.Point(20, 400);
-            this.lblYonetimDurum.Name = "lblYonetimDurum";
-            this.lblYonetimDurum.Size = new System.Drawing.Size(262, 36);
-            this.lblYonetimDurum.TabIndex = 13;
-            this.lblYonetimDurum.Text = "Listeden bir kullanıcı seçerek düzenleyebilirsiniz.";
-            // 
-            // pnlBildirimListe
-            // 
-            this.pnlBildirimListe.BackColor = System.Drawing.Color.White;
-            this.pnlBildirimListe.Controls.Add(this.lblBildirimListeBaslik);
-            this.pnlBildirimListe.Controls.Add(this.lblFiltre);
-            this.pnlBildirimListe.Controls.Add(this.cboDurumFiltre);
-            this.pnlBildirimListe.Controls.Add(this.dgvBildirimler);
-            this.pnlBildirimListe.Controls.Add(this.lblBildirimSayisi);
-            this.pnlBildirimListe.Controls.Add(this.btnRapor);
-            this.pnlBildirimListe.Location = new System.Drawing.Point(24, 124);
-            this.pnlBildirimListe.Name = "pnlBildirimListe";
-            this.pnlBildirimListe.Size = new System.Drawing.Size(530, 450);
-            this.pnlBildirimListe.TabIndex = 5;
-            this.pnlBildirimListe.Visible = false;
-            this.pnlBildirimListe.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlBildirimListe_Paint);
-            // 
-            // lblBildirimListeBaslik
-            // 
-            this.lblBildirimListeBaslik.AutoSize = true;
-            this.lblBildirimListeBaslik.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblBildirimListeBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblBildirimListeBaslik.Location = new System.Drawing.Point(20, 16);
-            this.lblBildirimListeBaslik.Name = "lblBildirimListeBaslik";
-            this.lblBildirimListeBaslik.Size = new System.Drawing.Size(154, 25);
-            this.lblBildirimListeBaslik.TabIndex = 0;
-            this.lblBildirimListeBaslik.Text = "Gelen Bildirimler";
-            // 
-            // lblFiltre
-            // 
-            this.lblFiltre.AutoSize = true;
-            this.lblFiltre.Location = new System.Drawing.Point(300, 22);
-            this.lblFiltre.Name = "lblFiltre";
-            this.lblFiltre.Size = new System.Drawing.Size(47, 15);
-            this.lblFiltre.TabIndex = 1;
-            this.lblFiltre.Text = "Durum:";
-            // 
-            // cboDurumFiltre
-            // 
-            this.cboDurumFiltre.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboDurumFiltre.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.cboDurumFiltre.FormattingEnabled = true;
-            this.cboDurumFiltre.Location = new System.Drawing.Point(350, 17);
-            this.cboDurumFiltre.Name = "cboDurumFiltre";
-            this.cboDurumFiltre.Size = new System.Drawing.Size(160, 27);
-            this.cboDurumFiltre.TabIndex = 2;
-            this.cboDurumFiltre.SelectedIndexChanged += new System.EventHandler(this.cboDurumFiltre_SelectedIndexChanged);
-            // 
-            // dgvBildirimler
-            // 
-            this.dgvBildirimler.Location = new System.Drawing.Point(20, 52);
-            this.dgvBildirimler.Name = "dgvBildirimler";
-            this.dgvBildirimler.Size = new System.Drawing.Size(490, 330);
-            this.dgvBildirimler.TabIndex = 3;
-            this.dgvBildirimler.SelectionChanged += new System.EventHandler(this.dgvBildirimler_SelectionChanged);
-            // 
-            // lblBildirimSayisi
-            // 
-            this.lblBildirimSayisi.AutoSize = true;
-            this.lblBildirimSayisi.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblBildirimSayisi.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblBildirimSayisi.Location = new System.Drawing.Point(20, 401);
-            this.lblBildirimSayisi.Name = "lblBildirimSayisi";
-            this.lblBildirimSayisi.Size = new System.Drawing.Size(102, 17);
-            this.lblBildirimSayisi.TabIndex = 4;
-            this.lblBildirimSayisi.Text = "Açık bildirim: 0";
-            // 
-            // btnRapor
-            // 
-            this.btnRapor.BackColor = System.Drawing.Color.SteelBlue;
-            this.btnRapor.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnRapor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRapor.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnRapor.ForeColor = System.Drawing.Color.White;
-            this.btnRapor.Location = new System.Drawing.Point(370, 393);
-            this.btnRapor.Name = "btnRapor";
-            this.btnRapor.Size = new System.Drawing.Size(140, 34);
-            this.btnRapor.TabIndex = 5;
-            this.btnRapor.Text = "CSV Rapor Al";
-            this.btnRapor.UseVisualStyleBackColor = false;
-            // 
-            // pnlBildirimDetay
-            // 
-            this.pnlBildirimDetay.BackColor = System.Drawing.Color.White;
-            this.pnlBildirimDetay.Controls.Add(this.lblDetayBaslik);
-            this.pnlBildirimDetay.Controls.Add(this.txtBildirimDetay);
-            this.pnlBildirimDetay.Controls.Add(this.btnCozuldu);
-            this.pnlBildirimDetay.Location = new System.Drawing.Point(574, 124);
-            this.pnlBildirimDetay.Name = "pnlBildirimDetay";
-            this.pnlBildirimDetay.Size = new System.Drawing.Size(302, 450);
-            this.pnlBildirimDetay.TabIndex = 6;
-            this.pnlBildirimDetay.Visible = false;
-            // 
-            // lblDetayBaslik
-            // 
-            this.lblDetayBaslik.AutoSize = true;
-            this.lblDetayBaslik.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblDetayBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblDetayBaslik.Location = new System.Drawing.Point(20, 16);
-            this.lblDetayBaslik.Name = "lblDetayBaslik";
-            this.lblDetayBaslik.Size = new System.Drawing.Size(138, 25);
-            this.lblDetayBaslik.TabIndex = 0;
-            this.lblDetayBaslik.Text = "Bildirim Detayı";
-            // 
-            // txtBildirimDetay
-            // 
-            this.txtBildirimDetay.BackColor = System.Drawing.Color.White;
-            this.txtBildirimDetay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtBildirimDetay.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtBildirimDetay.Location = new System.Drawing.Point(20, 54);
-            this.txtBildirimDetay.Multiline = true;
-            this.txtBildirimDetay.Name = "txtBildirimDetay";
-            this.txtBildirimDetay.ReadOnly = true;
-            this.txtBildirimDetay.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtBildirimDetay.Size = new System.Drawing.Size(262, 300);
-            this.txtBildirimDetay.TabIndex = 1;
-            this.txtBildirimDetay.Text = "Listeden bir bildirim seçiniz.";
-            // 
-            // btnCozuldu
-            // 
-            this.btnCozuldu.Enabled = false;
-            this.btnCozuldu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnCozuldu.Location = new System.Drawing.Point(20, 370);
-            this.btnCozuldu.Name = "btnCozuldu";
-            this.btnCozuldu.Size = new System.Drawing.Size(262, 40);
-            this.btnCozuldu.TabIndex = 2;
-            this.btnCozuldu.Text = "Çözüldü Olarak İşaretle";
-            this.btnCozuldu.UseVisualStyleBackColor = false;
-            this.btnCozuldu.Click += new System.EventHandler(this.btnCozuldu_Click);
-            // 
-            // frmYonetim
-            // 
+            this.pnl_UstBar.BackColor = System.Drawing.Color.SteelBlue;
+            this.pnl_UstBar.Controls.Add(this.lbl_Baslik);
+            this.pnl_UstBar.Controls.Add(this.btn_AnaMenu);
+            this.pnl_UstBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnl_UstBar.Location = new System.Drawing.Point(0, 0);
+            this.pnl_UstBar.Name = "pnl_UstBar";
+            this.pnl_UstBar.Size = new System.Drawing.Size(900, 64);
+            this.pnl_UstBar.TabIndex = 0;
+            this.lbl_Baslik.AutoSize = true;
+            this.lbl_Baslik.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lbl_Baslik.ForeColor = System.Drawing.Color.White;
+            this.lbl_Baslik.Location = new System.Drawing.Point(20, 15);
+            this.lbl_Baslik.Name = "lbl_Baslik";
+            this.lbl_Baslik.Size = new System.Drawing.Size(165, 30);
+            this.lbl_Baslik.TabIndex = 0;
+            this.lbl_Baslik.Text = "Yönetim Paneli";
+            this.btn_AnaMenu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_AnaMenu.Location = new System.Drawing.Point(736, 14);
+            this.btn_AnaMenu.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_AnaMenu.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_AnaMenu.FlatAppearance.BorderSize = 0;
+            this.btn_AnaMenu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_AnaMenu.ForeColor = System.Drawing.Color.White;
+            this.btn_AnaMenu.UseVisualStyleBackColor = false;
+            this.btn_AnaMenu.Name = "btn_AnaMenu";
+            this.btn_AnaMenu.Size = new System.Drawing.Size(140, 36);
+            this.btn_AnaMenu.TabIndex = 1;
+            this.btn_AnaMenu.Text = "← Ana Menü";
+            this.btn_AnaMenu.Click += new System.EventHandler(this.btn_AnaMenu_Click);
+            this.btn_SekmeKullanicilar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_SekmeKullanicilar.Location = new System.Drawing.Point(24, 80);
+            this.btn_SekmeKullanicilar.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_SekmeKullanicilar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_SekmeKullanicilar.FlatAppearance.BorderSize = 0;
+            this.btn_SekmeKullanicilar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SekmeKullanicilar.ForeColor = System.Drawing.Color.White;
+            this.btn_SekmeKullanicilar.UseVisualStyleBackColor = false;
+            this.btn_SekmeKullanicilar.Name = "btn_SekmeKullanicilar";
+            this.btn_SekmeKullanicilar.Size = new System.Drawing.Size(180, 34);
+            this.btn_SekmeKullanicilar.TabIndex = 1;
+            this.btn_SekmeKullanicilar.Text = "Kullanıcılar";
+            this.btn_SekmeKullanicilar.Click += new System.EventHandler(this.btn_SekmeKullanicilar_Click);
+            this.btn_SekmeBildirimler.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_SekmeBildirimler.Location = new System.Drawing.Point(212, 80);
+            this.btn_SekmeBildirimler.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_SekmeBildirimler.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_SekmeBildirimler.FlatAppearance.BorderSize = 0;
+            this.btn_SekmeBildirimler.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SekmeBildirimler.ForeColor = System.Drawing.Color.White;
+            this.btn_SekmeBildirimler.UseVisualStyleBackColor = false;
+            this.btn_SekmeBildirimler.Name = "btn_SekmeBildirimler";
+            this.btn_SekmeBildirimler.Size = new System.Drawing.Size(180, 34);
+            this.btn_SekmeBildirimler.TabIndex = 2;
+            this.btn_SekmeBildirimler.Text = "Arıza Bildirimleri";
+            this.btn_SekmeBildirimler.Click += new System.EventHandler(this.btn_SekmeBildirimler_Click);
+            this.pnl_Liste.BackColor = System.Drawing.Color.White;
+            this.pnl_Liste.Controls.Add(this.lbl_ListeBaslik);
+            this.pnl_Liste.Controls.Add(this.dgv_Kullanicilar);
+            this.pnl_Liste.Controls.Add(this.chk_SifreleriGoster);
+            this.pnl_Liste.Controls.Add(this.lbl_Toplam);
+            this.pnl_Liste.Controls.Add(this.lbl_Arama);
+            this.pnl_Liste.Controls.Add(this.txtb_Arama);
+            this.pnl_Liste.Location = new System.Drawing.Point(24, 124);
+            this.pnl_Liste.Name = "pnl_Liste";
+            this.pnl_Liste.Size = new System.Drawing.Size(530, 450);
+            this.pnl_Liste.TabIndex = 3;
+            this.lbl_ListeBaslik.AutoSize = true;
+            this.lbl_ListeBaslik.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lbl_ListeBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lbl_ListeBaslik.Location = new System.Drawing.Point(20, 16);
+            this.lbl_ListeBaslik.Name = "lbl_ListeBaslik";
+            this.lbl_ListeBaslik.Size = new System.Drawing.Size(166, 25);
+            this.lbl_ListeBaslik.TabIndex = 0;
+            this.lbl_ListeBaslik.Text = "Kayıtlı Kullanıcılar";
+            this.dgv_Kullanicilar.Location = new System.Drawing.Point(20, 52);
+            this.dgv_Kullanicilar.BackgroundColor = System.Drawing.Color.White;
+            this.dgv_Kullanicilar.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgv_Kullanicilar.GridColor = System.Drawing.Color.Gainsboro;
+            this.dgv_Kullanicilar.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgv_Kullanicilar.RowHeadersVisible = false;
+            this.dgv_Kullanicilar.RowTemplate.Height = 30;
+            this.dgv_Kullanicilar.AllowUserToAddRows = false;
+            this.dgv_Kullanicilar.ReadOnly = true;
+            this.dgv_Kullanicilar.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgv_Kullanicilar.MultiSelect = false;
+            this.dgv_Kullanicilar.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgv_Kullanicilar.EnableHeadersVisualStyles = false;
+            this.dgv_Kullanicilar.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dgv_Kullanicilar.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.dgv_Kullanicilar.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.dgv_Kullanicilar.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.dgv_Kullanicilar.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.dgv_Kullanicilar.DefaultCellStyle.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.dgv_Kullanicilar.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.LightSteelBlue;
+            this.dgv_Kullanicilar.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.MidnightBlue;
+            this.dgv_Kullanicilar.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.AdSoyad,
+            this.Eposta,
+            this.Sifre,
+            this.Rol});
+            this.dgv_Kullanicilar.Name = "dgv_Kullanicilar";
+            this.dgv_Kullanicilar.Size = new System.Drawing.Size(490, 330);
+            this.dgv_Kullanicilar.TabIndex = 1;
+            this.AdSoyad.DataPropertyName = "AdSoyad";
+            this.AdSoyad.HeaderText = "Ad Soyad";
+            this.AdSoyad.Name = "AdSoyad";
+            this.Eposta.DataPropertyName = "Eposta";
+            this.Eposta.HeaderText = "E-posta";
+            this.Eposta.Name = "Eposta";
+            this.Sifre.DataPropertyName = "Sifre";
+            this.Sifre.HeaderText = "Şifre";
+            this.Sifre.Name = "Sifre";
+            this.Sifre.Visible = false;
+            this.Rol.DataPropertyName = "Rol";
+            this.Rol.HeaderText = "Rol";
+            this.Rol.Name = "Rol";
+            this.dgv_Kullanicilar.SelectionChanged += new System.EventHandler(this.dgv_Kullanicilar_SelectionChanged);
+            this.chk_SifreleriGoster.AutoSize = true;
+            this.chk_SifreleriGoster.Location = new System.Drawing.Point(20, 400);
+            this.chk_SifreleriGoster.Name = "chk_SifreleriGoster";
+            this.chk_SifreleriGoster.Size = new System.Drawing.Size(101, 19);
+            this.chk_SifreleriGoster.TabIndex = 2;
+            this.chk_SifreleriGoster.Text = "Şifreleri göster";
+            this.chk_SifreleriGoster.UseVisualStyleBackColor = true;
+            this.chk_SifreleriGoster.CheckedChanged += new System.EventHandler(this.chk_SifreleriGoster_CheckedChanged);
+            this.lbl_Toplam.AutoSize = true;
+            this.lbl_Toplam.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lbl_Toplam.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lbl_Toplam.Location = new System.Drawing.Point(200, 401);
+            this.lbl_Toplam.Name = "lbl_Toplam";
+            this.lbl_Toplam.Size = new System.Drawing.Size(125, 17);
+            this.lbl_Toplam.TabIndex = 3;
+            this.lbl_Toplam.Text = "Toplam: 0 kullanıcı";
+            this.lbl_Arama.AutoSize = true;
+            this.lbl_Arama.Location = new System.Drawing.Point(276, 22);
+            this.lbl_Arama.Name = "lbl_Arama";
+            this.lbl_Arama.Size = new System.Drawing.Size(28, 15);
+            this.lbl_Arama.TabIndex = 4;
+            this.lbl_Arama.Text = "Ara:";
+            this.txtb_Arama.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtb_Arama.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.txtb_Arama.Location = new System.Drawing.Point(310, 17);
+            this.txtb_Arama.Name = "txtb_Arama";
+            this.txtb_Arama.TextChanged += new System.EventHandler(this.txtb_Arama_TextChanged);
+            this.txtb_Arama.Size = new System.Drawing.Size(200, 26);
+            this.txtb_Arama.TabIndex = 5;
+            this.pnl_Form.BackColor = System.Drawing.Color.White;
+            this.pnl_Form.Controls.Add(this.lbl_FormBaslik);
+            this.pnl_Form.Controls.Add(this.lbl_AdSoyad);
+            this.pnl_Form.Controls.Add(this.txtb_AdSoyad);
+            this.pnl_Form.Controls.Add(this.lbl_Eposta);
+            this.pnl_Form.Controls.Add(this.txtb_Eposta);
+            this.pnl_Form.Controls.Add(this.lbl_Sifre);
+            this.pnl_Form.Controls.Add(this.txtb_Sifre);
+            this.pnl_Form.Controls.Add(this.lbl_Rol);
+            this.pnl_Form.Controls.Add(this.cmb_Rol);
+            this.pnl_Form.Controls.Add(this.btn_KullaniciEkle);
+            this.pnl_Form.Controls.Add(this.btn_Guncelle);
+            this.pnl_Form.Controls.Add(this.btn_KullaniciSil);
+            this.pnl_Form.Controls.Add(this.btn_Temizle);
+            this.pnl_Form.Controls.Add(this.lbl_YonetimDurum);
+            this.pnl_Form.Location = new System.Drawing.Point(574, 124);
+            this.pnl_Form.Name = "pnl_Form";
+            this.pnl_Form.Size = new System.Drawing.Size(302, 450);
+            this.pnl_Form.TabIndex = 4;
+            this.lbl_FormBaslik.AutoSize = true;
+            this.lbl_FormBaslik.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lbl_FormBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lbl_FormBaslik.Location = new System.Drawing.Point(20, 16);
+            this.lbl_FormBaslik.Name = "lbl_FormBaslik";
+            this.lbl_FormBaslik.Size = new System.Drawing.Size(155, 25);
+            this.lbl_FormBaslik.TabIndex = 0;
+            this.lbl_FormBaslik.Text = "Kullanıcı Bilgileri";
+            this.lbl_AdSoyad.AutoSize = true;
+            this.lbl_AdSoyad.Location = new System.Drawing.Point(20, 54);
+            this.lbl_AdSoyad.Name = "lbl_AdSoyad";
+            this.lbl_AdSoyad.Size = new System.Drawing.Size(57, 15);
+            this.lbl_AdSoyad.TabIndex = 1;
+            this.lbl_AdSoyad.Text = "Ad Soyad";
+            this.txtb_AdSoyad.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtb_AdSoyad.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.txtb_AdSoyad.Location = new System.Drawing.Point(20, 74);
+            this.txtb_AdSoyad.Name = "txtb_AdSoyad";
+            this.txtb_AdSoyad.Size = new System.Drawing.Size(262, 26);
+            this.txtb_AdSoyad.TabIndex = 2;
+            this.lbl_Eposta.AutoSize = true;
+            this.lbl_Eposta.Location = new System.Drawing.Point(20, 112);
+            this.lbl_Eposta.Name = "lbl_Eposta";
+            this.lbl_Eposta.Size = new System.Drawing.Size(47, 15);
+            this.lbl_Eposta.TabIndex = 3;
+            this.lbl_Eposta.Text = "E-posta";
+            this.txtb_Eposta.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtb_Eposta.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.txtb_Eposta.Location = new System.Drawing.Point(20, 132);
+            this.txtb_Eposta.Name = "txtb_Eposta";
+            this.txtb_Eposta.Size = new System.Drawing.Size(262, 26);
+            this.txtb_Eposta.TabIndex = 4;
+            this.lbl_Sifre.AutoSize = true;
+            this.lbl_Sifre.Location = new System.Drawing.Point(20, 170);
+            this.lbl_Sifre.Name = "lbl_Sifre";
+            this.lbl_Sifre.Size = new System.Drawing.Size(30, 15);
+            this.lbl_Sifre.TabIndex = 5;
+            this.lbl_Sifre.Text = "Şifre";
+            this.txtb_Sifre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtb_Sifre.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.txtb_Sifre.Location = new System.Drawing.Point(20, 190);
+            this.txtb_Sifre.Name = "txtb_Sifre";
+            this.txtb_Sifre.Size = new System.Drawing.Size(262, 26);
+            this.txtb_Sifre.TabIndex = 6;
+            this.lbl_Rol.AutoSize = true;
+            this.lbl_Rol.Location = new System.Drawing.Point(20, 228);
+            this.lbl_Rol.Name = "lbl_Rol";
+            this.lbl_Rol.Size = new System.Drawing.Size(24, 15);
+            this.lbl_Rol.TabIndex = 7;
+            this.lbl_Rol.Text = "Rol";
+            this.cmb_Rol.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_Rol.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.cmb_Rol.FormattingEnabled = true;
+            this.cmb_Rol.Location = new System.Drawing.Point(20, 248);
+            this.cmb_Rol.Name = "cmb_Rol";
+            this.cmb_Rol.Size = new System.Drawing.Size(262, 27);
+            this.cmb_Rol.TabIndex = 8;
+            this.btn_KullaniciEkle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_KullaniciEkle.Location = new System.Drawing.Point(20, 300);
+            this.btn_KullaniciEkle.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_KullaniciEkle.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_KullaniciEkle.FlatAppearance.BorderSize = 0;
+            this.btn_KullaniciEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_KullaniciEkle.ForeColor = System.Drawing.Color.White;
+            this.btn_KullaniciEkle.UseVisualStyleBackColor = false;
+            this.btn_KullaniciEkle.Name = "btn_KullaniciEkle";
+            this.btn_KullaniciEkle.Size = new System.Drawing.Size(126, 38);
+            this.btn_KullaniciEkle.TabIndex = 9;
+            this.btn_KullaniciEkle.Text = "Ekle";
+            this.btn_KullaniciEkle.Click += new System.EventHandler(this.btn_KullaniciEkle_Click);
+            this.btn_Guncelle.Enabled = false;
+            this.btn_Guncelle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_Guncelle.Location = new System.Drawing.Point(156, 300);
+            this.btn_Guncelle.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Guncelle.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Guncelle.FlatAppearance.BorderSize = 0;
+            this.btn_Guncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Guncelle.ForeColor = System.Drawing.Color.White;
+            this.btn_Guncelle.UseVisualStyleBackColor = false;
+            this.btn_Guncelle.Name = "btn_Guncelle";
+            this.btn_Guncelle.Size = new System.Drawing.Size(126, 38);
+            this.btn_Guncelle.TabIndex = 10;
+            this.btn_Guncelle.Text = "Güncelle";
+            this.btn_Guncelle.Click += new System.EventHandler(this.btn_Guncelle_Click);
+            this.btn_KullaniciSil.Enabled = false;
+            this.btn_KullaniciSil.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_KullaniciSil.Location = new System.Drawing.Point(20, 348);
+            this.btn_KullaniciSil.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_KullaniciSil.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_KullaniciSil.FlatAppearance.BorderSize = 0;
+            this.btn_KullaniciSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_KullaniciSil.ForeColor = System.Drawing.Color.White;
+            this.btn_KullaniciSil.UseVisualStyleBackColor = false;
+            this.btn_KullaniciSil.Name = "btn_KullaniciSil";
+            this.btn_KullaniciSil.Size = new System.Drawing.Size(126, 38);
+            this.btn_KullaniciSil.TabIndex = 11;
+            this.btn_KullaniciSil.Text = "Sil";
+            this.btn_KullaniciSil.Click += new System.EventHandler(this.btn_KullaniciSil_Click);
+            this.btn_Temizle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_Temizle.Location = new System.Drawing.Point(156, 348);
+            this.btn_Temizle.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Temizle.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Temizle.FlatAppearance.BorderSize = 0;
+            this.btn_Temizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Temizle.ForeColor = System.Drawing.Color.White;
+            this.btn_Temizle.UseVisualStyleBackColor = false;
+            this.btn_Temizle.Name = "btn_Temizle";
+            this.btn_Temizle.Size = new System.Drawing.Size(126, 38);
+            this.btn_Temizle.TabIndex = 12;
+            this.btn_Temizle.Text = "Temizle";
+            this.btn_Temizle.Click += new System.EventHandler(this.btn_Temizle_Click);
+            this.lbl_YonetimDurum.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.lbl_YonetimDurum.Location = new System.Drawing.Point(20, 400);
+            this.lbl_YonetimDurum.Name = "lbl_YonetimDurum";
+            this.lbl_YonetimDurum.Size = new System.Drawing.Size(262, 36);
+            this.lbl_YonetimDurum.TabIndex = 13;
+            this.lbl_YonetimDurum.Text = "Listeden bir kullanıcı seçerek düzenleyebilirsiniz.";
+            this.pnl_BildirimListe.BackColor = System.Drawing.Color.White;
+            this.pnl_BildirimListe.Controls.Add(this.lbl_BildirimListeBaslik);
+            this.pnl_BildirimListe.Controls.Add(this.lbl_Filtre);
+            this.pnl_BildirimListe.Controls.Add(this.cmb_DurumFiltre);
+            this.pnl_BildirimListe.Controls.Add(this.dgv_Bildirimler);
+            this.pnl_BildirimListe.Controls.Add(this.lbl_BildirimSayisi);
+            this.pnl_BildirimListe.Controls.Add(this.btn_Rapor);
+            this.pnl_BildirimListe.Location = new System.Drawing.Point(24, 124);
+            this.pnl_BildirimListe.Name = "pnl_BildirimListe";
+            this.pnl_BildirimListe.Size = new System.Drawing.Size(530, 450);
+            this.pnl_BildirimListe.TabIndex = 5;
+            this.pnl_BildirimListe.Visible = false;
+            this.lbl_BildirimListeBaslik.AutoSize = true;
+            this.lbl_BildirimListeBaslik.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lbl_BildirimListeBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lbl_BildirimListeBaslik.Location = new System.Drawing.Point(20, 16);
+            this.lbl_BildirimListeBaslik.Name = "lbl_BildirimListeBaslik";
+            this.lbl_BildirimListeBaslik.Size = new System.Drawing.Size(154, 25);
+            this.lbl_BildirimListeBaslik.TabIndex = 0;
+            this.lbl_BildirimListeBaslik.Text = "Gelen Bildirimler";
+            this.lbl_Filtre.AutoSize = true;
+            this.lbl_Filtre.Location = new System.Drawing.Point(300, 22);
+            this.lbl_Filtre.Name = "lbl_Filtre";
+            this.lbl_Filtre.Size = new System.Drawing.Size(47, 15);
+            this.lbl_Filtre.TabIndex = 1;
+            this.lbl_Filtre.Text = "Durum:";
+            this.cmb_DurumFiltre.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_DurumFiltre.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.cmb_DurumFiltre.FormattingEnabled = true;
+            this.cmb_DurumFiltre.Location = new System.Drawing.Point(350, 17);
+            this.cmb_DurumFiltre.Items.AddRange(new object[] {"Tümü", "Açık", "Çözüldü"});
+            this.cmb_DurumFiltre.Name = "cmb_DurumFiltre";
+            this.cmb_DurumFiltre.Size = new System.Drawing.Size(160, 27);
+            this.cmb_DurumFiltre.TabIndex = 2;
+            this.cmb_DurumFiltre.SelectedIndexChanged += new System.EventHandler(this.cmb_DurumFiltre_SelectedIndexChanged);
+            this.dgv_Bildirimler.Location = new System.Drawing.Point(20, 52);
+            this.dgv_Bildirimler.BackgroundColor = System.Drawing.Color.White;
+            this.dgv_Bildirimler.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgv_Bildirimler.GridColor = System.Drawing.Color.Gainsboro;
+            this.dgv_Bildirimler.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgv_Bildirimler.RowHeadersVisible = false;
+            this.dgv_Bildirimler.RowTemplate.Height = 30;
+            this.dgv_Bildirimler.AllowUserToAddRows = false;
+            this.dgv_Bildirimler.ReadOnly = true;
+            this.dgv_Bildirimler.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgv_Bildirimler.MultiSelect = false;
+            this.dgv_Bildirimler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgv_Bildirimler.EnableHeadersVisualStyles = false;
+            this.dgv_Bildirimler.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dgv_Bildirimler.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.dgv_Bildirimler.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.dgv_Bildirimler.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.dgv_Bildirimler.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.dgv_Bildirimler.DefaultCellStyle.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.dgv_Bildirimler.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.LightSteelBlue;
+            this.dgv_Bildirimler.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.MidnightBlue;
+            this.dgv_Bildirimler.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.No,
+            this.Tarih,
+            this.Gonderen,
+            this.Konum,
+            this.Tur,
+            this.Oncelik,
+            this.Aciklama,
+            this.Durum});
+            this.dgv_Bildirimler.Name = "dgv_Bildirimler";
+            this.dgv_Bildirimler.Size = new System.Drawing.Size(490, 330);
+            this.dgv_Bildirimler.TabIndex = 3;
+            this.No.DataPropertyName = "No";
+            this.No.HeaderText = "No";
+            this.No.Name = "No";
+            this.Tarih.DataPropertyName = "Tarih";
+            this.Tarih.HeaderText = "Tarih";
+            this.Tarih.Name = "Tarih";
+            this.Tarih.Visible = false;
+            this.Gonderen.DataPropertyName = "Gonderen";
+            this.Gonderen.HeaderText = "Gönderen";
+            this.Gonderen.Name = "Gonderen";
+            this.Gonderen.Visible = false;
+            this.Konum.DataPropertyName = "Konum";
+            this.Konum.HeaderText = "Konum";
+            this.Konum.Name = "Konum";
+            this.Tur.DataPropertyName = "Tur";
+            this.Tur.HeaderText = "Tür";
+            this.Tur.Name = "Tur";
+            this.Oncelik.DataPropertyName = "Oncelik";
+            this.Oncelik.HeaderText = "Öncelik";
+            this.Oncelik.Name = "Oncelik";
+            this.Aciklama.DataPropertyName = "Aciklama";
+            this.Aciklama.HeaderText = "Açıklama";
+            this.Aciklama.Name = "Aciklama";
+            this.Aciklama.Visible = false;
+            this.Durum.DataPropertyName = "Durum";
+            this.Durum.HeaderText = "Durum";
+            this.Durum.Name = "Durum";
+            this.dgv_Bildirimler.SelectionChanged += new System.EventHandler(this.dgv_Bildirimler_SelectionChanged);
+            this.lbl_BildirimSayisi.AutoSize = true;
+            this.lbl_BildirimSayisi.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lbl_BildirimSayisi.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lbl_BildirimSayisi.Location = new System.Drawing.Point(20, 401);
+            this.lbl_BildirimSayisi.Name = "lbl_BildirimSayisi";
+            this.lbl_BildirimSayisi.Size = new System.Drawing.Size(102, 17);
+            this.lbl_BildirimSayisi.TabIndex = 4;
+            this.lbl_BildirimSayisi.Text = "Açık bildirim: 0";
+            this.btn_Rapor.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btn_Rapor.Location = new System.Drawing.Point(370, 393);
+            this.btn_Rapor.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Rapor.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Rapor.FlatAppearance.BorderSize = 0;
+            this.btn_Rapor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Rapor.ForeColor = System.Drawing.Color.White;
+            this.btn_Rapor.UseVisualStyleBackColor = false;
+            this.btn_Rapor.Name = "btn_Rapor";
+            this.btn_Rapor.Click += new System.EventHandler(this.btn_Rapor_Click);
+            this.btn_Rapor.Size = new System.Drawing.Size(140, 34);
+            this.btn_Rapor.TabIndex = 5;
+            this.btn_Rapor.Text = "CSV Rapor Al";
+            this.pnl_BildirimDetay.BackColor = System.Drawing.Color.White;
+            this.pnl_BildirimDetay.Controls.Add(this.lbl_DetayBaslik);
+            this.pnl_BildirimDetay.Controls.Add(this.txtb_BildirimDetay);
+            this.pnl_BildirimDetay.Controls.Add(this.btn_Cozuldu);
+            this.pnl_BildirimDetay.Location = new System.Drawing.Point(574, 124);
+            this.pnl_BildirimDetay.Name = "pnl_BildirimDetay";
+            this.pnl_BildirimDetay.Size = new System.Drawing.Size(302, 450);
+            this.pnl_BildirimDetay.TabIndex = 6;
+            this.pnl_BildirimDetay.Visible = false;
+            this.lbl_DetayBaslik.AutoSize = true;
+            this.lbl_DetayBaslik.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lbl_DetayBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lbl_DetayBaslik.Location = new System.Drawing.Point(20, 16);
+            this.lbl_DetayBaslik.Name = "lbl_DetayBaslik";
+            this.lbl_DetayBaslik.Size = new System.Drawing.Size(138, 25);
+            this.lbl_DetayBaslik.TabIndex = 0;
+            this.lbl_DetayBaslik.Text = "Bildirim Detayı";
+            this.txtb_BildirimDetay.BackColor = System.Drawing.Color.White;
+            this.txtb_BildirimDetay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtb_BildirimDetay.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtb_BildirimDetay.Location = new System.Drawing.Point(20, 54);
+            this.txtb_BildirimDetay.Multiline = true;
+            this.txtb_BildirimDetay.Name = "txtb_BildirimDetay";
+            this.txtb_BildirimDetay.ReadOnly = true;
+            this.txtb_BildirimDetay.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtb_BildirimDetay.Size = new System.Drawing.Size(262, 300);
+            this.txtb_BildirimDetay.TabIndex = 1;
+            this.txtb_BildirimDetay.Text = "Listeden bir bildirim seçiniz.";
+            this.btn_Cozuldu.Enabled = false;
+            this.btn_Cozuldu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_Cozuldu.Location = new System.Drawing.Point(20, 370);
+            this.btn_Cozuldu.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Cozuldu.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Cozuldu.FlatAppearance.BorderSize = 0;
+            this.btn_Cozuldu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Cozuldu.ForeColor = System.Drawing.Color.White;
+            this.btn_Cozuldu.UseVisualStyleBackColor = false;
+            this.btn_Cozuldu.Name = "btn_Cozuldu";
+            this.btn_Cozuldu.Size = new System.Drawing.Size(262, 40);
+            this.btn_Cozuldu.TabIndex = 2;
+            this.btn_Cozuldu.Text = "Çözüldü Olarak İşaretle";
+            this.btn_Cozuldu.Click += new System.EventHandler(this.btn_Cozuldu_Click);
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.ClientSize = new System.Drawing.Size(900, 596);
-            this.Controls.Add(this.pnlBildirimDetay);
-            this.Controls.Add(this.pnlBildirimListe);
-            this.Controls.Add(this.pnlForm);
-            this.Controls.Add(this.pnlListe);
-            this.Controls.Add(this.btnSekmeBildirimler);
-            this.Controls.Add(this.btnSekmeKullanicilar);
-            this.Controls.Add(this.pnlUstBar);
+            this.Controls.Add(this.pnl_BildirimDetay);
+            this.Controls.Add(this.pnl_BildirimListe);
+            this.Controls.Add(this.pnl_Form);
+            this.Controls.Add(this.pnl_Liste);
+            this.Controls.Add(this.btn_SekmeBildirimler);
+            this.Controls.Add(this.btn_SekmeKullanicilar);
+            this.Controls.Add(this.pnl_UstBar);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -502,61 +534,72 @@ namespace DeskFlow
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "DeskFlow - Yönetim Paneli";
             this.Load += new System.EventHandler(this.frmYonetim_Load);
-            this.pnlUstBar.ResumeLayout(false);
-            this.pnlUstBar.PerformLayout();
-            this.pnlListe.ResumeLayout(false);
-            this.pnlListe.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvKullanicilar)).EndInit();
-            this.pnlForm.ResumeLayout(false);
-            this.pnlForm.PerformLayout();
-            this.pnlBildirimListe.ResumeLayout(false);
-            this.pnlBildirimListe.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvBildirimler)).EndInit();
-            this.pnlBildirimDetay.ResumeLayout(false);
-            this.pnlBildirimDetay.PerformLayout();
+            this.pnl_UstBar.ResumeLayout(false);
+            this.pnl_UstBar.PerformLayout();
+            this.pnl_Liste.ResumeLayout(false);
+            this.pnl_Liste.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv_Kullanicilar)).EndInit();
+            this.pnl_Form.ResumeLayout(false);
+            this.pnl_Form.PerformLayout();
+            this.pnl_BildirimListe.ResumeLayout(false);
+            this.pnl_BildirimListe.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv_Bildirimler)).EndInit();
+            this.pnl_BildirimDetay.ResumeLayout(false);
+            this.pnl_BildirimDetay.PerformLayout();
             this.ResumeLayout(false);
-
         }
 
         #endregion
 
-        private System.Windows.Forms.Panel pnlUstBar;
-        private System.Windows.Forms.Label lblBaslik;
-        private System.Windows.Forms.Button btnAnaMenu;
-        private System.Windows.Forms.Button btnSekmeKullanicilar;
-        private System.Windows.Forms.Button btnSekmeBildirimler;
-        private System.Windows.Forms.Panel pnlListe;
-        private System.Windows.Forms.Label lblListeBaslik;
-        private System.Windows.Forms.DataGridView dgvKullanicilar;
-        private System.Windows.Forms.CheckBox chkSifreleriGoster;
-        private System.Windows.Forms.Label lblToplam;
-        private System.Windows.Forms.Label lblArama;
-        private System.Windows.Forms.TextBox txtArama;
-        private System.Windows.Forms.Panel pnlForm;
-        private System.Windows.Forms.Label lblFormBaslik;
-        private System.Windows.Forms.Label lblAdSoyad;
-        private System.Windows.Forms.TextBox txtAdSoyad;
-        private System.Windows.Forms.Label lblEposta;
-        private System.Windows.Forms.TextBox txtEposta;
-        private System.Windows.Forms.Label lblSifre;
-        private System.Windows.Forms.TextBox txtSifre;
-        private System.Windows.Forms.Label lblRol;
-        private System.Windows.Forms.ComboBox cboRol;
-        private System.Windows.Forms.Button btnKullaniciEkle;
-        private System.Windows.Forms.Button btnGuncelle;
-        private System.Windows.Forms.Button btnKullaniciSil;
-        private System.Windows.Forms.Button btnTemizle;
-        private System.Windows.Forms.Label lblYonetimDurum;
-        private System.Windows.Forms.Panel pnlBildirimListe;
-        private System.Windows.Forms.Label lblBildirimListeBaslik;
-        private System.Windows.Forms.Label lblFiltre;
-        private System.Windows.Forms.ComboBox cboDurumFiltre;
-        private System.Windows.Forms.DataGridView dgvBildirimler;
-        private System.Windows.Forms.Label lblBildirimSayisi;
-        private System.Windows.Forms.Button btnRapor;
-        private System.Windows.Forms.Panel pnlBildirimDetay;
-        private System.Windows.Forms.Label lblDetayBaslik;
-        private System.Windows.Forms.TextBox txtBildirimDetay;
-        private System.Windows.Forms.Button btnCozuldu;
+        private System.Windows.Forms.Panel pnl_UstBar;
+        private System.Windows.Forms.Label lbl_Baslik;
+        private System.Windows.Forms.Button btn_AnaMenu;
+        private System.Windows.Forms.Button btn_SekmeKullanicilar;
+        private System.Windows.Forms.Button btn_SekmeBildirimler;
+        private System.Windows.Forms.Panel pnl_Liste;
+        private System.Windows.Forms.Label lbl_ListeBaslik;
+        private System.Windows.Forms.DataGridView dgv_Kullanicilar;
+        private System.Windows.Forms.DataGridViewTextBoxColumn AdSoyad;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Eposta;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Sifre;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Rol;
+        private System.Windows.Forms.CheckBox chk_SifreleriGoster;
+        private System.Windows.Forms.Label lbl_Toplam;
+        private System.Windows.Forms.Label lbl_Arama;
+        private System.Windows.Forms.TextBox txtb_Arama;
+        private System.Windows.Forms.Panel pnl_Form;
+        private System.Windows.Forms.Label lbl_FormBaslik;
+        private System.Windows.Forms.Label lbl_AdSoyad;
+        private System.Windows.Forms.TextBox txtb_AdSoyad;
+        private System.Windows.Forms.Label lbl_Eposta;
+        private System.Windows.Forms.TextBox txtb_Eposta;
+        private System.Windows.Forms.Label lbl_Sifre;
+        private System.Windows.Forms.TextBox txtb_Sifre;
+        private System.Windows.Forms.Label lbl_Rol;
+        private System.Windows.Forms.ComboBox cmb_Rol;
+        private System.Windows.Forms.Button btn_KullaniciEkle;
+        private System.Windows.Forms.Button btn_Guncelle;
+        private System.Windows.Forms.Button btn_KullaniciSil;
+        private System.Windows.Forms.Button btn_Temizle;
+        private System.Windows.Forms.Label lbl_YonetimDurum;
+        private System.Windows.Forms.Panel pnl_BildirimListe;
+        private System.Windows.Forms.Label lbl_BildirimListeBaslik;
+        private System.Windows.Forms.Label lbl_Filtre;
+        private System.Windows.Forms.ComboBox cmb_DurumFiltre;
+        private System.Windows.Forms.DataGridView dgv_Bildirimler;
+        private System.Windows.Forms.DataGridViewTextBoxColumn No;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Tarih;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Gonderen;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Konum;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Tur;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Oncelik;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Aciklama;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Durum;
+        private System.Windows.Forms.Label lbl_BildirimSayisi;
+        private System.Windows.Forms.Button btn_Rapor;
+        private System.Windows.Forms.Panel pnl_BildirimDetay;
+        private System.Windows.Forms.Label lbl_DetayBaslik;
+        private System.Windows.Forms.TextBox txtb_BildirimDetay;
+        private System.Windows.Forms.Button btn_Cozuldu;
     }
 }

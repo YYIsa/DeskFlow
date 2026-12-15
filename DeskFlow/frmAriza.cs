@@ -1,12 +1,15 @@
 using System;
+using System.Drawing;
+using System.Collections.Generic;
 using System.Data;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace DeskFlow
 {
     public partial class frmAriza : Form
     {
-        DataView bildirimlerim;
+        List<int> bildirimNolari = new List<int>();
 
         public frmAriza()
         {
@@ -15,72 +18,86 @@ namespace DeskFlow
 
         private void frmAriza_Load(object sender, EventArgs e)
         {
-            ButonRenkleri.Boya(this);
-            cboKonum.Items.AddRange(Veri.Odalar);
-            cboKonum.Items.Add("Açık Çalışma Alanı");
-            cboKonum.Items.Add("Mutfak");
-            cboTur.Items.AddRange(Veri.ArizaTurleri);
+            cmb_Konum.Items.AddRange(Veri.Odalar);
 
-            bildirimlerim = new DataView(Veri.Bildirimler);
             if (Veri.Aktif.YonetimPaneliGirebilir)
             {
-                lblListeBaslik.Text = "Tüm Bildirimler";
+                lbl_ListeBaslik.Text = "Tüm Bildirimler";
+            }
+            ListeyiDoldur();
+
+            lbl_AcikSayisi.Text = "Açık bildirim: " + Veri.AcikBildirimSayisi();
+        }
+
+        private void ListeyiDoldur()
+        {
+            lst_Bildirimler.Items.Clear();
+            bildirimNolari.Clear();
+
+            for (int i = 0; i < Veri.Bildirimler.Rows.Count; i++)
+            {
+                DataRow b = Veri.Bildirimler.Rows[i];
+
+                if (Veri.Aktif.YonetimPaneliGirebilir || b["Gonderen"].ToString() == Veri.Aktif.Eposta)
+                {
+                    lst_Bildirimler.Items.Add("#" + b["No"] + " [" + b["Oncelik"] + "] " + b["Konum"] + " - " + b["Tur"] + " | " + b["Durum"]);
+                    bildirimNolari.Add(Convert.ToInt32(b["No"]));
+                }
+            }
+            txtb_Detay.Text = "Listeden bir bildirim seçin.";
+        }
+
+        private void cmb_Tur_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmb_Tur.Text == "Elektrik")
+            {
+                rdb_Dusuk.Enabled = false;
+                rdb_Acil.Checked = true;
             }
             else
             {
-                bildirimlerim.RowFilter = "Gonderen = '" + Veri.Aktif.Eposta + "'";
-            }
-
-            lstBildirimler.DataSource = bildirimlerim;
-            lstBildirimler.DisplayMember = "Ozet";
-            lstBildirimler.SelectedIndex = -1;
-            txtDetay.Text = "Listeden bir bildirim seçin.";
-
-            lblAcikSayisi.Text = "Açık bildirim: " + Veri.AcikBildirimSayisi();
-        }
-
-        private void cboTur_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            bool elektrik = cboTur.Text == "Elektrik";
-            rdbDusuk.Enabled = !elektrik;
-
-            if (elektrik)
-            {
-                rdbAcil.Checked = true;
-            }
-            else if (cboTur.Text == "İnternet / Wi-Fi")
-            {
-                rdbOrta.Checked = true;
+                rdb_Dusuk.Enabled = true;
+                if (cmb_Tur.Text == "İnternet / Wi-Fi")
+                {
+                    rdb_Orta.Checked = true;
+                }
             }
         }
 
         private void Oncelik_CheckedChanged(object sender, EventArgs e)
         {
-            lblUyari.Visible = rdbAcil.Checked;
+            if (rdb_Acil.Checked)
+            {
+                lbl_Uyari.Visible = true;
+            }
+            else
+            {
+                lbl_Uyari.Visible = false;
+            }
         }
 
-        private void btnGonder_Click(object sender, EventArgs e)
+        private void btn_Gonder_Click(object sender, EventArgs e)
         {
-            if (cboKonum.SelectedIndex == -1 || cboTur.SelectedIndex == -1)
+            if (cmb_Konum.SelectedIndex == -1 || cmb_Tur.SelectedIndex == -1)
             {
                 Veri.Uyar("Konum ve arıza türünü seçin.");
                 return;
             }
 
-            string aciklama = txtAciklama.Text.Trim();
+            string aciklama = txtb_Aciklama.Text.Trim();
             if (aciklama.Length < 10)
             {
                 Veri.Uyar("Açıklama biraz kısa kaldı, en az 10 karakter yazın.");
-                txtAciklama.Focus();
+                txtb_Aciklama.Focus();
                 return;
             }
 
             string oncelik;
-            if (rdbAcil.Checked)
+            if (rdb_Acil.Checked)
             {
                 oncelik = "Acil";
             }
-            else if (rdbOrta.Checked)
+            else if (rdb_Orta.Checked)
             {
                 oncelik = "Orta";
             }
@@ -89,37 +106,56 @@ namespace DeskFlow
                 oncelik = "Düşük";
             }
 
-            if (chkTekrar.Checked)
+            if (chk_Tekrar.Checked)
             {
                 aciklama += " (Bu sorun daha önce de yaşandı.)";
             }
 
-            Veri.BildirimNo++;
-            string tarih = DateTime.Now.ToString("dd.MM.yyyy HH:mm");
-            Veri.Bildirimler.Rows.Add(Veri.BildirimNo, tarih, Veri.Aktif.Eposta, cboKonum.Text, cboTur.Text, oncelik, aciklama, "Açık");
-            Veri.Kaydet();
+            do
+            {
+                Veri.BildirimNo++;
+            }
+            while (Veri.Bildirimler.Rows.Find(Veri.BildirimNo) != null);
 
-            lblAcikSayisi.Text = "Açık bildirim: " + Veri.AcikBildirimSayisi();
+            MySqlCommand komut = new MySqlCommand("INSERT INTO bildirimler (No, Tarih, Gonderen, Konum, Tur, Oncelik, Aciklama, Durum) "
+                                                + "VALUES (@no, @tarih, @gonderen, @konum, @tur, @oncelik, @aciklama, 'Açık')");
+            komut.Parameters.AddWithValue("@no", Veri.BildirimNo);
+            komut.Parameters.AddWithValue("@tarih", DateTime.Now);
+            komut.Parameters.AddWithValue("@gonderen", Veri.Aktif.Eposta);
+            komut.Parameters.AddWithValue("@konum", cmb_Konum.Text);
+            komut.Parameters.AddWithValue("@tur", cmb_Tur.Text);
+            komut.Parameters.AddWithValue("@oncelik", oncelik);
+            komut.Parameters.AddWithValue("@aciklama", aciklama);
+            if (!Veri.Calistir(komut))
+            {
+                return;
+            }
+            Veri.BildirimleriYenile();
+            ListeyiDoldur();
+
+            lbl_AcikSayisi.Text = "Açık bildirim: " + Veri.AcikBildirimSayisi();
             MessageBox.Show("Bildiriminizi aldık. Bildirim no: " + Veri.BildirimNo, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            cboKonum.SelectedIndex = -1;
-            cboTur.SelectedIndex = -1;
-            rdbDusuk.Enabled = true;
-            rdbDusuk.Checked = true;
-            txtAciklama.Clear();
-            chkTekrar.Checked = false;
+            cmb_Konum.SelectedIndex = -1;
+            cmb_Tur.SelectedIndex = -1;
+            rdb_Dusuk.Enabled = true;
+            rdb_Dusuk.Checked = true;
+            txtb_Aciklama.Clear();
+            chk_Tekrar.Checked = false;
         }
 
-        private void lstBildirimler_SelectedIndexChanged(object sender, EventArgs e)
+        private void lst_Bildirimler_SelectedIndexChanged(object sender, EventArgs e)
         {
-            DataRowView b = lstBildirimler.SelectedItem as DataRowView;
-            if (b == null)
+            if (lst_Bildirimler.SelectedIndex == -1)
             {
-                txtDetay.Text = "Listeden bir bildirim seçin.";
+                txtb_Detay.Text = "Listeden bir bildirim seçin.";
                 return;
             }
 
-            txtDetay.Text = "Bildirim no: " + b["No"] + "\r\n"
+            int no = bildirimNolari[lst_Bildirimler.SelectedIndex];
+            DataRow b = Veri.Bildirimler.Rows.Find(no);
+
+            txtb_Detay.Text = "Bildirim no: " + b["No"] + "\r\n"
                           + "Tarih: " + b["Tarih"] + "\r\n"
                           + "Gönderen: " + b["Gonderen"] + "\r\n"
                           + "Konum: " + b["Konum"] + "\r\n"
@@ -128,14 +164,9 @@ namespace DeskFlow
                           + "Açıklama:\r\n" + b["Aciklama"];
         }
 
-        private void btnAnaMenu_Click(object sender, EventArgs e)
+        private void btn_AnaMenu_Click(object sender, EventArgs e)
         {
             Close();
-        }
-
-        private void txtDetay_TextChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }

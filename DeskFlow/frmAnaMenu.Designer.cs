@@ -17,192 +17,151 @@
 
         private void InitializeComponent()
         {
-            this.pnlMenu = new System.Windows.Forms.Panel();
-            this.pnlUstBar = new System.Windows.Forms.Panel();
-            this.lblBaslik = new System.Windows.Forms.Label();
-            this.lblKullanici = new System.Windows.Forms.Label();
-            this.btnCikis = new System.Windows.Forms.Button();
-            this.lblMenuBaslik = new System.Windows.Forms.Label();
-            this.lblMenuAciklama = new System.Windows.Forms.Label();
-            this.btnMenuRezervasyon = new System.Windows.Forms.Button();
-            this.btnMenuAkilliOfis = new System.Windows.Forms.Button();
-            this.btnMenuAriza = new System.Windows.Forms.Button();
-            this.btnMenuYonetim = new System.Windows.Forms.Button();
-            this.lblBilgi = new System.Windows.Forms.Label();
-            this.pnlMenu.SuspendLayout();
-            this.pnlUstBar.SuspendLayout();
+            this.pnl_Menu = new System.Windows.Forms.Panel();
+            this.pnl_UstBar = new System.Windows.Forms.Panel();
+            this.lbl_Baslik = new System.Windows.Forms.Label();
+            this.lbl_Kullanici = new System.Windows.Forms.Label();
+            this.btn_Cikis = new System.Windows.Forms.Button();
+            this.lbl_MenuBaslik = new System.Windows.Forms.Label();
+            this.lbl_MenuAciklama = new System.Windows.Forms.Label();
+            this.btn_MenuRezervasyon = new System.Windows.Forms.Button();
+            this.btn_MenuAkilliOfis = new System.Windows.Forms.Button();
+            this.btn_MenuAriza = new System.Windows.Forms.Button();
+            this.btn_MenuYonetim = new System.Windows.Forms.Button();
+            this.lbl_Bilgi = new System.Windows.Forms.Label();
+            this.pnl_Menu.SuspendLayout();
+            this.pnl_UstBar.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // pnlMenu
-            // 
-            this.pnlMenu.Controls.Add(this.pnlUstBar);
-            this.pnlMenu.Controls.Add(this.lblMenuBaslik);
-            this.pnlMenu.Controls.Add(this.lblMenuAciklama);
-            this.pnlMenu.Controls.Add(this.btnMenuRezervasyon);
-            this.pnlMenu.Controls.Add(this.btnMenuAkilliOfis);
-            this.pnlMenu.Controls.Add(this.btnMenuAriza);
-            this.pnlMenu.Controls.Add(this.btnMenuYonetim);
-            this.pnlMenu.Controls.Add(this.lblBilgi);
-            this.pnlMenu.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlMenu.Location = new System.Drawing.Point(0, 0);
-            this.pnlMenu.Name = "pnlMenu";
-            this.pnlMenu.Size = new System.Drawing.Size(760, 470);
-            this.pnlMenu.TabIndex = 0;
-            this.pnlMenu.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlMenu_Paint);
-            // 
-            // pnlUstBar
-            // 
-            this.pnlUstBar.BackColor = System.Drawing.Color.SteelBlue;
-            this.pnlUstBar.Controls.Add(this.lblBaslik);
-            this.pnlUstBar.Controls.Add(this.lblKullanici);
-            this.pnlUstBar.Controls.Add(this.btnCikis);
-            this.pnlUstBar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlUstBar.Location = new System.Drawing.Point(0, 0);
-            this.pnlUstBar.Name = "pnlUstBar";
-            this.pnlUstBar.Size = new System.Drawing.Size(760, 64);
-            this.pnlUstBar.TabIndex = 0;
-            // 
-            // lblBaslik
-            // 
-            this.lblBaslik.AutoSize = true;
-            this.lblBaslik.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblBaslik.ForeColor = System.Drawing.Color.White;
-            this.lblBaslik.Location = new System.Drawing.Point(20, 15);
-            this.lblBaslik.Name = "lblBaslik";
-            this.lblBaslik.Size = new System.Drawing.Size(111, 30);
-            this.lblBaslik.TabIndex = 0;
-            this.lblBaslik.Text = "DeskFlow";
-            // 
-            // lblKullanici
-            // 
-            this.lblKullanici.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblKullanici.ForeColor = System.Drawing.Color.White;
-            this.lblKullanici.Location = new System.Drawing.Point(300, 22);
-            this.lblKullanici.Name = "lblKullanici";
-            this.lblKullanici.Size = new System.Drawing.Size(320, 20);
-            this.lblKullanici.TabIndex = 1;
-            this.lblKullanici.Text = "Kullanıcı";
-            this.lblKullanici.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.lblKullanici.Click += new System.EventHandler(this.lblKullanici_Click);
-            // 
-            // btnCikis
-            // 
-            this.btnCikis.BackColor = System.Drawing.Color.Firebrick;
-            this.btnCikis.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCikis.FlatAppearance.BorderSize = 0;
-            this.btnCikis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCikis.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnCikis.ForeColor = System.Drawing.Color.White;
-            this.btnCikis.Location = new System.Drawing.Point(636, 16);
-            this.btnCikis.Name = "btnCikis";
-            this.btnCikis.Size = new System.Drawing.Size(104, 32);
-            this.btnCikis.TabIndex = 2;
-            this.btnCikis.Text = "Çıkış Yap";
-            this.btnCikis.UseVisualStyleBackColor = false;
-            this.btnCikis.Click += new System.EventHandler(this.btnCikis_Click);
-            // 
-            // lblMenuBaslik
-            // 
-            this.lblMenuBaslik.AutoSize = true;
-            this.lblMenuBaslik.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
-            this.lblMenuBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblMenuBaslik.Location = new System.Drawing.Point(38, 84);
-            this.lblMenuBaslik.Name = "lblMenuBaslik";
-            this.lblMenuBaslik.Size = new System.Drawing.Size(109, 28);
-            this.lblMenuBaslik.TabIndex = 1;
-            this.lblMenuBaslik.Text = "Ana Menü";
-            // 
-            // lblMenuAciklama
-            // 
-            this.lblMenuAciklama.AutoSize = true;
-            this.lblMenuAciklama.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.lblMenuAciklama.Location = new System.Drawing.Point(40, 116);
-            this.lblMenuAciklama.Name = "lblMenuAciklama";
-            this.lblMenuAciklama.Size = new System.Drawing.Size(180, 15);
-            this.lblMenuAciklama.TabIndex = 2;
-            this.lblMenuAciklama.Text = "Yapmak istediğiniz işlemi seçiniz.";
-            // 
-            // btnMenuRezervasyon
-            // 
-            this.btnMenuRezervasyon.BackColor = System.Drawing.Color.SteelBlue;
-            this.btnMenuRezervasyon.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMenuRezervasyon.FlatAppearance.BorderSize = 0;
-            this.btnMenuRezervasyon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMenuRezervasyon.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.btnMenuRezervasyon.ForeColor = System.Drawing.Color.White;
-            this.btnMenuRezervasyon.Location = new System.Drawing.Point(40, 148);
-            this.btnMenuRezervasyon.Name = "btnMenuRezervasyon";
-            this.btnMenuRezervasyon.Size = new System.Drawing.Size(330, 120);
-            this.btnMenuRezervasyon.TabIndex = 3;
-            this.btnMenuRezervasyon.Text = "Rezervasyon\r\nMasa ve oda ayırma";
-            this.btnMenuRezervasyon.UseVisualStyleBackColor = false;
-            this.btnMenuRezervasyon.Click += new System.EventHandler(this.btnMenuRezervasyon_Click);
-            // 
-            // btnMenuAkilliOfis
-            // 
-            this.btnMenuAkilliOfis.BackColor = System.Drawing.Color.SteelBlue;
-            this.btnMenuAkilliOfis.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMenuAkilliOfis.FlatAppearance.BorderSize = 0;
-            this.btnMenuAkilliOfis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMenuAkilliOfis.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.btnMenuAkilliOfis.ForeColor = System.Drawing.Color.White;
-            this.btnMenuAkilliOfis.Location = new System.Drawing.Point(390, 148);
-            this.btnMenuAkilliOfis.Name = "btnMenuAkilliOfis";
-            this.btnMenuAkilliOfis.Size = new System.Drawing.Size(330, 120);
-            this.btnMenuAkilliOfis.TabIndex = 4;
-            this.btnMenuAkilliOfis.Text = "Akıllı Ofis\r\nÜyelik ve oda sensörü";
-            this.btnMenuAkilliOfis.UseVisualStyleBackColor = false;
-            this.btnMenuAkilliOfis.Click += new System.EventHandler(this.btnMenuAkilliOfis_Click);
-            // 
-            // btnMenuAriza
-            // 
-            this.btnMenuAriza.BackColor = System.Drawing.Color.SteelBlue;
-            this.btnMenuAriza.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMenuAriza.FlatAppearance.BorderSize = 0;
-            this.btnMenuAriza.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMenuAriza.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.btnMenuAriza.ForeColor = System.Drawing.Color.White;
-            this.btnMenuAriza.Location = new System.Drawing.Point(40, 288);
-            this.btnMenuAriza.Name = "btnMenuAriza";
-            this.btnMenuAriza.Size = new System.Drawing.Size(330, 120);
-            this.btnMenuAriza.TabIndex = 5;
-            this.btnMenuAriza.Text = "Arıza Bildirimi\r\nSorun bildir ve takip et";
-            this.btnMenuAriza.UseVisualStyleBackColor = false;
-            this.btnMenuAriza.Click += new System.EventHandler(this.btnMenuAriza_Click);
-            // 
-            // btnMenuYonetim
-            // 
-            this.btnMenuYonetim.BackColor = System.Drawing.Color.SteelBlue;
-            this.btnMenuYonetim.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMenuYonetim.FlatAppearance.BorderSize = 0;
-            this.btnMenuYonetim.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMenuYonetim.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.btnMenuYonetim.ForeColor = System.Drawing.Color.White;
-            this.btnMenuYonetim.Location = new System.Drawing.Point(390, 288);
-            this.btnMenuYonetim.Name = "btnMenuYonetim";
-            this.btnMenuYonetim.Size = new System.Drawing.Size(330, 120);
-            this.btnMenuYonetim.TabIndex = 6;
-            this.btnMenuYonetim.Text = "Yönetim Paneli\r\nKullanıcılar ve bildirimler";
-            this.btnMenuYonetim.UseVisualStyleBackColor = false;
-            this.btnMenuYonetim.Click += new System.EventHandler(this.btnMenuYonetim_Click);
-            // 
-            // lblBilgi
-            // 
-            this.lblBilgi.AutoSize = true;
-            this.lblBilgi.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.lblBilgi.Location = new System.Drawing.Point(40, 428);
-            this.lblBilgi.Name = "lblBilgi";
-            this.lblBilgi.Size = new System.Drawing.Size(116, 15);
-            this.lblBilgi.TabIndex = 7;
-            this.lblBilgi.Text = "Açık arıza bildirimi: 0";
-            // 
-            // frmAnaMenu
-            // 
+            this.pnl_Menu.Controls.Add(this.pnl_UstBar);
+            this.pnl_Menu.Controls.Add(this.lbl_MenuBaslik);
+            this.pnl_Menu.Controls.Add(this.lbl_MenuAciklama);
+            this.pnl_Menu.Controls.Add(this.btn_MenuRezervasyon);
+            this.pnl_Menu.Controls.Add(this.btn_MenuAkilliOfis);
+            this.pnl_Menu.Controls.Add(this.btn_MenuAriza);
+            this.pnl_Menu.Controls.Add(this.btn_MenuYonetim);
+            this.pnl_Menu.Controls.Add(this.lbl_Bilgi);
+            this.pnl_Menu.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnl_Menu.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Menu.Name = "pnl_Menu";
+            this.pnl_Menu.Size = new System.Drawing.Size(760, 470);
+            this.pnl_Menu.TabIndex = 0;
+            this.pnl_UstBar.BackColor = System.Drawing.Color.SteelBlue;
+            this.pnl_UstBar.Controls.Add(this.lbl_Baslik);
+            this.pnl_UstBar.Controls.Add(this.lbl_Kullanici);
+            this.pnl_UstBar.Controls.Add(this.btn_Cikis);
+            this.pnl_UstBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnl_UstBar.Location = new System.Drawing.Point(0, 0);
+            this.pnl_UstBar.Name = "pnl_UstBar";
+            this.pnl_UstBar.Size = new System.Drawing.Size(760, 64);
+            this.pnl_UstBar.TabIndex = 0;
+            this.lbl_Baslik.AutoSize = true;
+            this.lbl_Baslik.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lbl_Baslik.ForeColor = System.Drawing.Color.White;
+            this.lbl_Baslik.Location = new System.Drawing.Point(20, 15);
+            this.lbl_Baslik.Name = "lbl_Baslik";
+            this.lbl_Baslik.Size = new System.Drawing.Size(111, 30);
+            this.lbl_Baslik.TabIndex = 0;
+            this.lbl_Baslik.Text = "DeskFlow";
+            this.lbl_Kullanici.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lbl_Kullanici.ForeColor = System.Drawing.Color.White;
+            this.lbl_Kullanici.Location = new System.Drawing.Point(300, 22);
+            this.lbl_Kullanici.Name = "lbl_Kullanici";
+            this.lbl_Kullanici.Size = new System.Drawing.Size(320, 20);
+            this.lbl_Kullanici.TabIndex = 1;
+            this.lbl_Kullanici.Text = "Kullanıcı";
+            this.lbl_Kullanici.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btn_Cikis.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_Cikis.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Cikis.FlatAppearance.BorderSize = 0;
+            this.btn_Cikis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Cikis.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_Cikis.ForeColor = System.Drawing.Color.White;
+            this.btn_Cikis.Location = new System.Drawing.Point(636, 16);
+            this.btn_Cikis.Name = "btn_Cikis";
+            this.btn_Cikis.Size = new System.Drawing.Size(104, 32);
+            this.btn_Cikis.TabIndex = 2;
+            this.btn_Cikis.Text = "Çıkış Yap";
+            this.btn_Cikis.UseVisualStyleBackColor = false;
+            this.btn_Cikis.Click += new System.EventHandler(this.btn_Cikis_Click);
+            this.lbl_MenuBaslik.AutoSize = true;
+            this.lbl_MenuBaslik.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            this.lbl_MenuBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lbl_MenuBaslik.Location = new System.Drawing.Point(38, 84);
+            this.lbl_MenuBaslik.Name = "lbl_MenuBaslik";
+            this.lbl_MenuBaslik.Size = new System.Drawing.Size(109, 28);
+            this.lbl_MenuBaslik.TabIndex = 1;
+            this.lbl_MenuBaslik.Text = "Ana Menü";
+            this.lbl_MenuAciklama.AutoSize = true;
+            this.lbl_MenuAciklama.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.lbl_MenuAciklama.Location = new System.Drawing.Point(40, 116);
+            this.lbl_MenuAciklama.Name = "lbl_MenuAciklama";
+            this.lbl_MenuAciklama.Size = new System.Drawing.Size(180, 15);
+            this.lbl_MenuAciklama.TabIndex = 2;
+            this.lbl_MenuAciklama.Text = "Yapmak istediğiniz işlemi seçiniz.";
+            this.btn_MenuRezervasyon.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_MenuRezervasyon.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuRezervasyon.FlatAppearance.BorderSize = 0;
+            this.btn_MenuRezervasyon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuRezervasyon.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btn_MenuRezervasyon.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuRezervasyon.Location = new System.Drawing.Point(40, 148);
+            this.btn_MenuRezervasyon.Name = "btn_MenuRezervasyon";
+            this.btn_MenuRezervasyon.Size = new System.Drawing.Size(330, 120);
+            this.btn_MenuRezervasyon.TabIndex = 3;
+            this.btn_MenuRezervasyon.Text = "Rezervasyon\r\nMasa ve oda ayırma";
+            this.btn_MenuRezervasyon.UseVisualStyleBackColor = false;
+            this.btn_MenuRezervasyon.Click += new System.EventHandler(this.btn_MenuRezervasyon_Click);
+            this.btn_MenuAkilliOfis.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_MenuAkilliOfis.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuAkilliOfis.FlatAppearance.BorderSize = 0;
+            this.btn_MenuAkilliOfis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuAkilliOfis.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btn_MenuAkilliOfis.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuAkilliOfis.Location = new System.Drawing.Point(390, 148);
+            this.btn_MenuAkilliOfis.Name = "btn_MenuAkilliOfis";
+            this.btn_MenuAkilliOfis.Size = new System.Drawing.Size(330, 120);
+            this.btn_MenuAkilliOfis.TabIndex = 4;
+            this.btn_MenuAkilliOfis.Text = "Akıllı Ofis\r\nEkipman ve oda sensörü";
+            this.btn_MenuAkilliOfis.UseVisualStyleBackColor = false;
+            this.btn_MenuAkilliOfis.Click += new System.EventHandler(this.btn_MenuAkilliOfis_Click);
+            this.btn_MenuAriza.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_MenuAriza.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuAriza.FlatAppearance.BorderSize = 0;
+            this.btn_MenuAriza.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuAriza.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btn_MenuAriza.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuAriza.Location = new System.Drawing.Point(40, 288);
+            this.btn_MenuAriza.Name = "btn_MenuAriza";
+            this.btn_MenuAriza.Size = new System.Drawing.Size(330, 120);
+            this.btn_MenuAriza.TabIndex = 5;
+            this.btn_MenuAriza.Text = "Arıza Bildirimi\r\nSorun bildir ve takip et";
+            this.btn_MenuAriza.UseVisualStyleBackColor = false;
+            this.btn_MenuAriza.Click += new System.EventHandler(this.btn_MenuAriza_Click);
+            this.btn_MenuYonetim.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_MenuYonetim.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuYonetim.FlatAppearance.BorderSize = 0;
+            this.btn_MenuYonetim.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuYonetim.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btn_MenuYonetim.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuYonetim.Location = new System.Drawing.Point(390, 288);
+            this.btn_MenuYonetim.Name = "btn_MenuYonetim";
+            this.btn_MenuYonetim.Size = new System.Drawing.Size(330, 120);
+            this.btn_MenuYonetim.TabIndex = 6;
+            this.btn_MenuYonetim.Text = "Yönetim Paneli\r\nKullanıcılar ve bildirimler";
+            this.btn_MenuYonetim.UseVisualStyleBackColor = false;
+            this.btn_MenuYonetim.Click += new System.EventHandler(this.btn_MenuYonetim_Click);
+            this.lbl_Bilgi.AutoSize = true;
+            this.lbl_Bilgi.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.lbl_Bilgi.Location = new System.Drawing.Point(40, 428);
+            this.lbl_Bilgi.Name = "lbl_Bilgi";
+            this.lbl_Bilgi.Size = new System.Drawing.Size(116, 15);
+            this.lbl_Bilgi.TabIndex = 7;
+            this.lbl_Bilgi.Text = "Açık arıza bildirimi: 0";
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.ClientSize = new System.Drawing.Size(760, 470);
-            this.Controls.Add(this.pnlMenu);
+            this.Controls.Add(this.pnl_Menu);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -210,27 +169,26 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "DeskFlow - Ana Menü";
             this.Load += new System.EventHandler(this.frmAnaMenu_Load);
-            this.pnlMenu.ResumeLayout(false);
-            this.pnlMenu.PerformLayout();
-            this.pnlUstBar.ResumeLayout(false);
-            this.pnlUstBar.PerformLayout();
+            this.pnl_Menu.ResumeLayout(false);
+            this.pnl_Menu.PerformLayout();
+            this.pnl_UstBar.ResumeLayout(false);
+            this.pnl_UstBar.PerformLayout();
             this.ResumeLayout(false);
-
         }
 
         #endregion
 
-        private System.Windows.Forms.Panel pnlMenu;
-        private System.Windows.Forms.Panel pnlUstBar;
-        private System.Windows.Forms.Label lblBaslik;
-        private System.Windows.Forms.Label lblKullanici;
-        private System.Windows.Forms.Button btnCikis;
-        private System.Windows.Forms.Label lblMenuBaslik;
-        private System.Windows.Forms.Label lblMenuAciklama;
-        private System.Windows.Forms.Button btnMenuRezervasyon;
-        private System.Windows.Forms.Button btnMenuAkilliOfis;
-        private System.Windows.Forms.Button btnMenuAriza;
-        private System.Windows.Forms.Button btnMenuYonetim;
-        private System.Windows.Forms.Label lblBilgi;
+        private System.Windows.Forms.Panel pnl_Menu;
+        private System.Windows.Forms.Panel pnl_UstBar;
+        private System.Windows.Forms.Label lbl_Baslik;
+        private System.Windows.Forms.Label lbl_Kullanici;
+        private System.Windows.Forms.Button btn_Cikis;
+        private System.Windows.Forms.Label lbl_MenuBaslik;
+        private System.Windows.Forms.Label lbl_MenuAciklama;
+        private System.Windows.Forms.Button btn_MenuRezervasyon;
+        private System.Windows.Forms.Button btn_MenuAkilliOfis;
+        private System.Windows.Forms.Button btn_MenuAriza;
+        private System.Windows.Forms.Button btn_MenuYonetim;
+        private System.Windows.Forms.Label lbl_Bilgi;
     }
 }

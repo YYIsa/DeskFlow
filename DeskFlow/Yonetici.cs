@@ -1,19 +1,19 @@
-namespace DeskFlow
+﻿namespace DeskFlow
 {
-    public class Yonetici : KurumsalUye
+    public class Yonetici : TakimLideri
     {
         public Yonetici(string adSoyad, string eposta, string sifre) : base(adSoyad, eposta, sifre)
         {
         }
 
-        public override string RolAdi
+        public override int Seviye
         {
-            get { return "Ofis Yöneticisi"; }
+            get { return 4; }
         }
 
-        public override int AylikUcret
+        public override string RolAdi
         {
-            get { return 0; }
+            get { return "Admin"; }
         }
 
         public override bool YonetimPaneliGirebilir
@@ -23,7 +23,7 @@ namespace DeskFlow
 
         public override string HizmetAciklamasi()
         {
-            return "Yönetici: tüm hizmetler ve yönetim paneli";
+            return "Admin: tüm hizmetler ve yönetim paneli";
         }
     }
 }

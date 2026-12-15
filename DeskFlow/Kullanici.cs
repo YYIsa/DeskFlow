@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace DeskFlow
 {
@@ -55,6 +55,7 @@ namespace DeskFlow
         }
 
         public abstract string RolAdi { get; }
+        public abstract int Seviye { get; }
         public abstract string HizmetAciklamasi();
 
         public virtual bool YonetimPaneliGirebilir
@@ -62,7 +63,17 @@ namespace DeskFlow
             get { return false; }
         }
 
-        public virtual bool ProjektorKullanabilir
+        public virtual bool PodcastOdasiKullanabilir
+        {
+            get { return false; }
+        }
+
+        public virtual bool EkipmanKullanabilir
+        {
+            get { return false; }
+        }
+
+        public virtual bool KahveKullanabilir
         {
             get { return false; }
         }
@@ -72,28 +83,18 @@ namespace DeskFlow
             get { return false; }
         }
 
-        public virtual double RezervasyonIndirimi
-        {
-            get { return 0; }
-        }
-
-        public virtual int AylikUcret
-        {
-            get { return 0; }
-        }
-
         public static Kullanici Olustur(string rol, string adSoyad, string eposta, string sifre)
         {
             switch (rol)
             {
-                case "Ofis Yöneticisi":
+                case "Admin":
                     return new Yonetici(adSoyad, eposta, sifre);
-                case "Kurumsal Üye":
-                    return new KurumsalUye(adSoyad, eposta, sifre);
-                case "Pro Üye":
-                    return new ProUye(adSoyad, eposta, sifre);
+                case "Takım Lideri":
+                    return new TakimLideri(adSoyad, eposta, sifre);
+                case "Kıdemli Çalışan":
+                    return new KidemliCalisan(adSoyad, eposta, sifre);
                 default:
-                    return new StandartUye(adSoyad, eposta, sifre);
+                    return new Calisan(adSoyad, eposta, sifre);
             }
         }
     }
