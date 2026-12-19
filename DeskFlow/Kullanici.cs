@@ -4,19 +4,13 @@ namespace DeskFlow
 {
     public abstract class Kullanici
     {
-        private string adSoyad;
-        private string eposta;
-        private string sifre;
-
-        public Kullanici(string adSoyad, string eposta, string sifre)
-        {
+        private string adSoyad, eposta, sifre;
+        public Kullanici(string adSoyad, string eposta, string sifre){
             AdSoyad = adSoyad;
             Eposta = eposta;
             Sifre = sifre;
         }
-
-        public string AdSoyad
-        {
+        public string AdSoyad{
             get { return adSoyad; }
             set
             {
@@ -27,9 +21,7 @@ namespace DeskFlow
                 adSoyad = value.Trim();
             }
         }
-
-        public string Eposta
-        {
+        public string Eposta {
             get { return eposta; }
             set
             {
@@ -40,7 +32,6 @@ namespace DeskFlow
                 eposta = value.Trim().ToLower();
             }
         }
-
         public string Sifre
         {
             get { return sifre; }
@@ -57,34 +48,27 @@ namespace DeskFlow
         public abstract string RolAdi { get; }
         public abstract int Seviye { get; }
         public abstract string HizmetAciklamasi();
-
         public virtual bool YonetimPaneliGirebilir
         {
             get { return false; }
         }
-
         public virtual bool PodcastOdasiKullanabilir
         {
             get { return false; }
         }
-
         public virtual bool EkipmanKullanabilir
         {
             get { return false; }
         }
-
         public virtual bool KahveKullanabilir
         {
             get { return false; }
         }
-
         public virtual bool OtoparkKullanabilir
         {
             get { return false; }
         }
-
-        public static Kullanici Olustur(string rol, string adSoyad, string eposta, string sifre)
-        {
+        public static Kullanici Olustur(string rol, string adSoyad, string eposta, string sifre){
             switch (rol)
             {
                 case "Admin":

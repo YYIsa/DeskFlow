@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -26,14 +26,7 @@ namespace DeskFlow
         private void BilgiGuncelle()
         {
             lbl_Kullanici.Text = Veri.Aktif.AdSoyad + " (" + Veri.Aktif.RolAdi + ")";
-            if (Veri.Aktif.YonetimPaneliGirebilir)
-            {
-                lbl_Bilgi.Visible = true;
-            }
-            else
-            {
-                lbl_Bilgi.Visible = false;
-            }
+            lbl_Bilgi.Visible = Veri.Aktif.YonetimPaneliGirebilir;
             lbl_Bilgi.Text = "Açık arıza bildirimi: " + Veri.AcikBildirimSayisi()
                           + "   |   Kayıtlı kullanıcı: " + Veri.Kullanicilar.Rows.Count;
         }

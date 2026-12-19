@@ -1,5 +1,4 @@
-using System;
-using System.Drawing;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 
@@ -50,14 +49,7 @@ namespace DeskFlow
 
         private void chk_SifreGoster_CheckedChanged(object sender, EventArgs e)
         {
-            if (chk_SifreGoster.Checked)
-            {
-                txtb_Sifre.UseSystemPasswordChar = false;
-            }
-            else
-            {
-                txtb_Sifre.UseSystemPasswordChar = true;
-            }
+            txtb_Sifre.UseSystemPasswordChar = !chk_SifreGoster.Checked;
         }
 
         private void btn_Giris_Click(object sender, EventArgs e)
@@ -123,6 +115,11 @@ namespace DeskFlow
             {
                 Close();
             }
+        }
+
+        private void pic_Logo_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

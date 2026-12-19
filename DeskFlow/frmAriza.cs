@@ -1,5 +1,4 @@
-using System;
-using System.Drawing;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Windows.Forms;
@@ -66,14 +65,7 @@ namespace DeskFlow
 
         private void Oncelik_CheckedChanged(object sender, EventArgs e)
         {
-            if (rdb_Acil.Checked)
-            {
-                lbl_Uyari.Visible = true;
-            }
-            else
-            {
-                lbl_Uyari.Visible = false;
-            }
+            lbl_Uyari.Visible = rdb_Acil.Checked;
         }
 
         private void btn_Gonder_Click(object sender, EventArgs e)

@@ -105,14 +105,7 @@ namespace DeskFlow
                                   + "Durum: " + b.Cells["Durum"].Value + "\r\n\r\n"
                                   + "Açıklama:\r\n" + b.Cells["Aciklama"].Value;
 
-            if (b.Cells["Durum"].Value.ToString() == "Açık")
-            {
-                btn_Cozuldu.Enabled = true;
-            }
-            else
-            {
-                btn_Cozuldu.Enabled = false;
-            }
+            btn_Cozuldu.Enabled = b.Cells["Durum"].Value.ToString() == "Açık";
         }
 
         private void btn_Cozuldu_Click(object sender, EventArgs e)
@@ -154,8 +147,7 @@ namespace DeskFlow
 
         private void txtb_Arama_TextChanged(object sender, EventArgs e)
         {
-            string aranan = txtb_Arama.Text.Trim();
-            aranan = aranan.Replace("'", "").Replace("*", "").Replace("%", "").Replace("[", "").Replace("]", "");
+            string aranan = txtb_Arama.Text.Trim().Replace("'", "''");
 
             if (aranan == "")
             {
@@ -217,14 +209,7 @@ namespace DeskFlow
 
         private void chk_SifreleriGoster_CheckedChanged(object sender, EventArgs e)
         {
-            if (chk_SifreleriGoster.Checked)
-            {
-                dgv_Kullanicilar.Columns["Sifre"].Visible = true;
-            }
-            else
-            {
-                dgv_Kullanicilar.Columns["Sifre"].Visible = false;
-            }
+            dgv_Kullanicilar.Columns["Sifre"].Visible = chk_SifreleriGoster.Checked;
         }
 
         private void dgv_Kullanicilar_SelectionChanged(object sender, EventArgs e)

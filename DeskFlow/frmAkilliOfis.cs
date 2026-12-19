@@ -1,7 +1,6 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
-using MySql.Data.MySqlClient;
 
 namespace DeskFlow
 {
@@ -75,13 +74,6 @@ namespace DeskFlow
             lst_Olaylar.Items.Add(DateTime.Now.ToShortTimeString() + " - " + olay);
         }
 
-        private void SensorDurumu(string yazi, Color zemin, Color renk)
-        {
-            lbl_SensorDurum.Text = yazi;
-            lbl_SensorDurum.BackColor = zemin;
-            lbl_SensorDurum.ForeColor = renk;
-        }
-
         private void btn_SensorKontrol_Click(object sender, EventArgs e)
         {
             if (cmb_Oda.SelectedIndex == -1)
@@ -92,42 +84,30 @@ namespace DeskFlow
 
             int kisi;
             int bosDakika;
-            try
+            if (!int.TryParse(txtb_AlgilananKisi.Text, out kisi) || !int.TryParse(txtb_BosDakika.Text, out bosDakika)
+                || kisi < 0 || bosDakika < 0)
             {
-                kisi = Convert.ToInt32(txtb_AlgilananKisi.Text);
-                bosDakika = Convert.ToInt32(txtb_BosDakika.Text);
-            }
-            catch (FormatException)
-            {
-                MessageBox.Show("Kişi sayısı ve boş kalma süresine sadece rakam yazın.", "Veri Giriş Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            catch (OverflowException)
-            {
-                MessageBox.Show("Girdiğiniz sayı çok büyük.", "Kapasite Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            if (kisi < 0 || bosDakika < 0)
-            {
-                Veri.Uyar("Değerler negatif olamaz.");
+                Veri.Uyar("Kişi ve dakika için 0 veya daha büyük bir sayı girin.");
                 return;
             }
 
             if (kisi == 0 && bosDakika >= 15)
             {
-                SensorDurumu("Oda boş, rezervasyon iptal edildi", Color.Firebrick, Color.White);
-                btn_OdayiSerbestBirak.Visible = true;
+                lbl_SensorDurum.Text = "Oda boş, rezervasyon iptal edildi";
+                lbl_SensorDurum.BackColor = Color.Firebrick;
             }
             else if (kisi == 0)
             {
-                SensorDurumu("Oda boş, kullanıcı bekleniyor", Color.DarkOrange, Color.White);
-                btn_OdayiSerbestBirak.Visible = false;
+                lbl_SensorDurum.Text = "Oda boş, kullanıcı bekleniyor";
+                lbl_SensorDurum.BackColor = Color.DarkOrange;
             }
             else
             {
-                SensorDurumu("Oda kullanımda", Color.ForestGreen, Color.White);
-                btn_OdayiSerbestBirak.Visible = false;
+                lbl_SensorDurum.Text = "Oda kullanımda";
+                lbl_SensorDurum.BackColor = Color.ForestGreen;
             }
+            lbl_SensorDurum.ForeColor = Color.White;
+            btn_OdayiSerbestBirak.Visible = kisi == 0 && bosDakika >= 15;
             OlayEkle(cmb_Oda.Text + ": " + lbl_SensorDurum.Text);
         }
 
@@ -137,7 +117,9 @@ namespace DeskFlow
             MessageBox.Show(cmb_Oda.Text + " tekrar rezervasyona açıldı.");
 
             btn_OdayiSerbestBirak.Visible = false;
-            SensorDurumu("Bekleniyor", Color.WhiteSmoke, Color.Black);
+            lbl_SensorDurum.Text = "Bekleniyor";
+            lbl_SensorDurum.BackColor = Color.WhiteSmoke;
+            lbl_SensorDurum.ForeColor = Color.Black;
         }
 
         private void btn_OtomatikSensor_Click(object sender, EventArgs e)

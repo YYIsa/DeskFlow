@@ -32,6 +32,9 @@
             this.pnl_Menu.SuspendLayout();
             this.pnl_UstBar.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // pnl_Menu
+            // 
             this.pnl_Menu.Controls.Add(this.pnl_UstBar);
             this.pnl_Menu.Controls.Add(this.lbl_MenuBaslik);
             this.pnl_Menu.Controls.Add(this.lbl_MenuAciklama);
@@ -45,6 +48,9 @@
             this.pnl_Menu.Name = "pnl_Menu";
             this.pnl_Menu.Size = new System.Drawing.Size(760, 470);
             this.pnl_Menu.TabIndex = 0;
+            // 
+            // pnl_UstBar
+            // 
             this.pnl_UstBar.BackColor = System.Drawing.Color.SteelBlue;
             this.pnl_UstBar.Controls.Add(this.lbl_Baslik);
             this.pnl_UstBar.Controls.Add(this.lbl_Kullanici);
@@ -54,6 +60,9 @@
             this.pnl_UstBar.Name = "pnl_UstBar";
             this.pnl_UstBar.Size = new System.Drawing.Size(760, 64);
             this.pnl_UstBar.TabIndex = 0;
+            // 
+            // lbl_Baslik
+            // 
             this.lbl_Baslik.AutoSize = true;
             this.lbl_Baslik.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             this.lbl_Baslik.ForeColor = System.Drawing.Color.White;
@@ -62,6 +71,9 @@
             this.lbl_Baslik.Size = new System.Drawing.Size(111, 30);
             this.lbl_Baslik.TabIndex = 0;
             this.lbl_Baslik.Text = "DeskFlow";
+            // 
+            // lbl_Kullanici
+            // 
             this.lbl_Kullanici.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lbl_Kullanici.ForeColor = System.Drawing.Color.White;
             this.lbl_Kullanici.Location = new System.Drawing.Point(300, 22);
@@ -70,19 +82,25 @@
             this.lbl_Kullanici.TabIndex = 1;
             this.lbl_Kullanici.Text = "Kullanıcı";
             this.lbl_Kullanici.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // btn_Cikis
+            // 
             this.btn_Cikis.BackColor = System.Drawing.Color.Firebrick;
             this.btn_Cikis.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btn_Cikis.FlatAppearance.BorderSize = 0;
             this.btn_Cikis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Cikis.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btn_Cikis.ForeColor = System.Drawing.Color.White;
-            this.btn_Cikis.Location = new System.Drawing.Point(636, 16);
+            this.btn_Cikis.Location = new System.Drawing.Point(644, 16);
             this.btn_Cikis.Name = "btn_Cikis";
             this.btn_Cikis.Size = new System.Drawing.Size(104, 32);
             this.btn_Cikis.TabIndex = 2;
             this.btn_Cikis.Text = "Çıkış Yap";
             this.btn_Cikis.UseVisualStyleBackColor = false;
             this.btn_Cikis.Click += new System.EventHandler(this.btn_Cikis_Click);
+            // 
+            // lbl_MenuBaslik
+            // 
             this.lbl_MenuBaslik.AutoSize = true;
             this.lbl_MenuBaslik.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.lbl_MenuBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
@@ -91,6 +109,9 @@
             this.lbl_MenuBaslik.Size = new System.Drawing.Size(109, 28);
             this.lbl_MenuBaslik.TabIndex = 1;
             this.lbl_MenuBaslik.Text = "Ana Menü";
+            // 
+            // lbl_MenuAciklama
+            // 
             this.lbl_MenuAciklama.AutoSize = true;
             this.lbl_MenuAciklama.ForeColor = System.Drawing.SystemColors.GrayText;
             this.lbl_MenuAciklama.Location = new System.Drawing.Point(40, 116);
@@ -98,6 +119,9 @@
             this.lbl_MenuAciklama.Size = new System.Drawing.Size(180, 15);
             this.lbl_MenuAciklama.TabIndex = 2;
             this.lbl_MenuAciklama.Text = "Yapmak istediğiniz işlemi seçiniz.";
+            // 
+            // btn_MenuRezervasyon
+            // 
             this.btn_MenuRezervasyon.BackColor = System.Drawing.Color.SteelBlue;
             this.btn_MenuRezervasyon.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btn_MenuRezervasyon.FlatAppearance.BorderSize = 0;
@@ -111,6 +135,9 @@
             this.btn_MenuRezervasyon.Text = "Rezervasyon\r\nMasa ve oda ayırma";
             this.btn_MenuRezervasyon.UseVisualStyleBackColor = false;
             this.btn_MenuRezervasyon.Click += new System.EventHandler(this.btn_MenuRezervasyon_Click);
+            // 
+            // btn_MenuAkilliOfis
+            // 
             this.btn_MenuAkilliOfis.BackColor = System.Drawing.Color.SteelBlue;
             this.btn_MenuAkilliOfis.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btn_MenuAkilliOfis.FlatAppearance.BorderSize = 0;
@@ -124,6 +151,9 @@
             this.btn_MenuAkilliOfis.Text = "Akıllı Ofis\r\nEkipman ve oda sensörü";
             this.btn_MenuAkilliOfis.UseVisualStyleBackColor = false;
             this.btn_MenuAkilliOfis.Click += new System.EventHandler(this.btn_MenuAkilliOfis_Click);
+            // 
+            // btn_MenuAriza
+            // 
             this.btn_MenuAriza.BackColor = System.Drawing.Color.SteelBlue;
             this.btn_MenuAriza.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btn_MenuAriza.FlatAppearance.BorderSize = 0;
@@ -137,6 +167,9 @@
             this.btn_MenuAriza.Text = "Arıza Bildirimi\r\nSorun bildir ve takip et";
             this.btn_MenuAriza.UseVisualStyleBackColor = false;
             this.btn_MenuAriza.Click += new System.EventHandler(this.btn_MenuAriza_Click);
+            // 
+            // btn_MenuYonetim
+            // 
             this.btn_MenuYonetim.BackColor = System.Drawing.Color.SteelBlue;
             this.btn_MenuYonetim.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btn_MenuYonetim.FlatAppearance.BorderSize = 0;
@@ -150,6 +183,9 @@
             this.btn_MenuYonetim.Text = "Yönetim Paneli\r\nKullanıcılar ve bildirimler";
             this.btn_MenuYonetim.UseVisualStyleBackColor = false;
             this.btn_MenuYonetim.Click += new System.EventHandler(this.btn_MenuYonetim_Click);
+            // 
+            // lbl_Bilgi
+            // 
             this.lbl_Bilgi.AutoSize = true;
             this.lbl_Bilgi.ForeColor = System.Drawing.SystemColors.GrayText;
             this.lbl_Bilgi.Location = new System.Drawing.Point(40, 428);
@@ -157,6 +193,9 @@
             this.lbl_Bilgi.Size = new System.Drawing.Size(116, 15);
             this.lbl_Bilgi.TabIndex = 7;
             this.lbl_Bilgi.Text = "Açık arıza bildirimi: 0";
+            // 
+            // frmAnaMenu
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -174,6 +213,7 @@
             this.pnl_UstBar.ResumeLayout(false);
             this.pnl_UstBar.PerformLayout();
             this.ResumeLayout(false);
+
         }
 
         #endregion

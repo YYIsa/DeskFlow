@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
@@ -24,15 +24,7 @@ namespace DeskFlow
             YetkiBilgisiYaz();
 
             RezervasyonlariYukle();
-
-            if (Veri.Aktif.YonetimPaneliGirebilir)
-            {
-                btn_Iptal.Visible = true;
-            }
-            else
-            {
-                btn_Iptal.Visible = false;
-            }
+            btn_Iptal.Visible = Veri.Aktif.YonetimPaneliGirebilir;
         }
 
         private void RezervasyonlariYukle()
@@ -84,11 +76,6 @@ namespace DeskFlow
             }
 
             dgv_Rezervasyonlar.ClearSelection();
-            SayilariYaz();
-        }
-
-        private void SayilariYaz()
-        {
             lbl_RezSayisi.Text = rezervasyonSayisi.ToString();
             lbl_Doluluk.Text = "%" + (rezervasyonSayisi * 100 / 12);
             lbl_BosOda.Text = (4 - doluoda).ToString();
@@ -201,19 +188,9 @@ namespace DeskFlow
 
             int sure;
             int kisi;
-            try
+            if (!int.TryParse(txtb_Sure.Text, out sure) || !int.TryParse(txtb_KisiSayisi.Text, out kisi))
             {
-                sure = Convert.ToInt32(txtb_Sure.Text);
-                kisi = Convert.ToInt32(txtb_KisiSayisi.Text);
-            }
-            catch (FormatException)
-            {
-                MessageBox.Show("Süre ve kişi sayısına sadece rakam yazın.", "Veri Giriş Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            catch (OverflowException)
-            {
-                MessageBox.Show("Girdiğiniz sayı çok büyük.", "Kapasite Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Veri.Uyar("Süre ve kişi sayısına sayı yazın.");
                 return;
             }
             if (sure <= 0 || kisi <= 0)
@@ -287,14 +264,7 @@ namespace DeskFlow
 
         private void dgv_Rezervasyonlar_SelectionChanged(object sender, EventArgs e)
         {
-            if (dgv_Rezervasyonlar.SelectedRows.Count > 0)
-            {
-                btn_Iptal.Enabled = true;
-            }
-            else
-            {
-                btn_Iptal.Enabled = false;
-            }
+            btn_Iptal.Enabled = dgv_Rezervasyonlar.SelectedRows.Count > 0;
         }
 
         private void btn_Iptal_Click(object sender, EventArgs e)
